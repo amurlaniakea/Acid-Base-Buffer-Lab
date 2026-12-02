@@ -1,0 +1,2493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acid-Base-Buffer-Lab | Henderson-Hasselbalch &amp; Davenport Simulator</title>
+  <style>
+    :root {
+      --bg-deep: #090e1a;
+      --bg-surface: #111827;
+      --bg-card: #162033;
+      --bg-input: #0b1220;
+      --border-subtle: #25334d;
+      --border-strong: #374b70;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-sky: #38bdf8;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --accent-purple: #a855f7;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Motto Banner & Sticky Header */
+    header {
+      background: rgba(11, 18, 32, 0.96);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(10px);
+    }
+
+    .motto-bar {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.12) 0%, rgba(56, 189, 248, 0.16) 50%, rgba(16, 185, 129, 0.12) 100%);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.45rem 1rem;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #e0f2fe;
+    }
+
+    .motto-bar span.sep {
+      color: var(--accent-emerald);
+      margin: 0 0.4rem;
+    }
+
+    .header-inner {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 0.75rem;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-sky);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-title h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .badge-version {
+      font-size: 0.7rem;
+      padding: 0.12rem 0.5rem;
+      border-radius: 0.375rem;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    /* Segmented Language Switcher */
+    .lang-switcher {
+      display: inline-flex;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.5rem;
+      padding: 0.15rem;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.3rem 0.65rem;
+      border-radius: 0.375rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .lang-btn.active {
+      background: var(--accent-sky);
+      color: #090e1a;
+      box-shadow: 0 1px 4px rgba(56, 189, 248, 0.4);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.42rem 0.75rem;
+      border-radius: 0.5rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: #1e2b45;
+    }
+
+    .btn-sky {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+    }
+
+    .btn-sky:hover {
+      background: rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-emerald {
+      width: 100%;
+      justify-content: center;
+      padding: 0.65rem 1rem;
+      font-size: 0.82rem;
+      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+      border-color: rgba(52, 211, 153, 0.4);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-emerald:hover {
+      filter: brightness(1.08);
+    }
+
+    /* Main Grid Layout */
+    main {
+      flex: 1;
+      max-width: 1520px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 1060px) {
+      main {
+        grid-template-columns: 5fr 7fr;
+      }
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(22, 32, 51, 0.96) 0%, rgba(17, 24, 39, 0.98) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .card-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* Parameter Control Boxes */
+    .control-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.75rem;
+      padding: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .control-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .control-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .control-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .num-group {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    input[type="number"] {
+      width: 4.6rem;
+      padding: 0.28rem 0.45rem;
+      background: #0f172a;
+      border: 1px solid var(--border-strong);
+      border-radius: 0.45rem;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    input[type="number"]:focus {
+      outline: none;
+      border-color: var(--accent-sky);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #1e293b;
+      border-radius: 999px;
+      border: 1px solid #334155;
+      cursor: pointer;
+      margin: 0.35rem 0;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--thumb-color, #38bdf8);
+      border: 2px solid #090e1a;
+      box-shadow: 0 0 8px var(--thumb-glow, rgba(56, 189, 248, 0.5));
+      cursor: grab;
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    .range-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    /* Equation Box */
+    .eq-box {
+      background: #080d18;
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.75rem;
+      padding: 0.9rem;
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      overflow-x: auto;
+    }
+
+    .eq-row {
+      white-space: nowrap;
+      color: var(--text-secondary);
+    }
+
+    .eq-result-row {
+      padding-top: 0.55rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .ph-pill {
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 0.5rem;
+      border: 1px solid transparent;
+    }
+
+    /* Ratio Bar */
+    .ratio-section {
+      margin-top: 0.9rem;
+    }
+
+    .ratio-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .ratio-track {
+      width: 100%;
+      height: 0.65rem;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .ratio-base {
+      background: var(--accent-amber);
+      height: 100%;
+      transition: width 0.15s ease;
+    }
+
+    .ratio-acid {
+      background: var(--accent-sky);
+      height: 100%;
+      transition: width 0.15s ease;
+    }
+
+    .mini-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .mini-stat {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.65rem;
+      padding: 0.6rem 0.75rem;
+    }
+
+    .mini-stat-label {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .mini-stat-val {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-top: 0.15rem;
+    }
+
+    /* Electrolytes & Anion Gap */
+    .electro-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .electro-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.65rem;
+      padding: 0.6rem;
+    }
+
+    .electro-item label {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .electro-item input {
+      width: 100%;
+    }
+
+    .ag-note {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.6rem;
+      padding: 0.6rem 0.75rem;
+    }
+
+    /* Systemic pH Scale Bar */
+    .hero-ph-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-ph-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-ph-box {
+      font-size: 1.55rem;
+      font-weight: 800;
+      padding: 0.35rem 0.85rem;
+      border-radius: 0.75rem;
+      border: 1px solid transparent;
+    }
+
+    .ph-scale-wrap {
+      position: relative;
+      padding-top: 1.55rem;
+      padding-bottom: 0.25rem;
+    }
+
+    .ph-pointer {
+      position: absolute;
+      top: 0;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: left 0.15s ease;
+      z-index: 10;
+    }
+
+    .ph-pointer-tag {
+      background: #f8fafc;
+      color: #090e1a;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.1rem 0.4rem;
+      border-radius: 0.3rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .ph-pointer-arrow {
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 6px solid #f8fafc;
+    }
+
+    .ph-gradient-bar {
+      width: 100%;
+      height: 0.95rem;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      border: 1px solid var(--border-strong);
+    }
+
+    .ph-ticks {
+      position: relative;
+      height: 1.1rem;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    .ph-ticks span {
+      position: absolute;
+    }
+
+    /* Davenport Canvas Container */
+    .canvas-container {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      background: #070b14;
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.8rem;
+      overflow: hidden;
+    }
+
+    canvas#davenport-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .canvas-legend {
+      position: absolute;
+      bottom: 0.65rem;
+      right: 0.65rem;
+      background: rgba(9, 14, 26, 0.9);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.55rem;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Presets Grid */
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 0.6rem;
+    }
+
+    .preset-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.7rem;
+      padding: 0.65rem 0.75rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.35rem;
+    }
+
+    .preset-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-sky);
+      background: #111b30;
+    }
+
+    .preset-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.4rem;
+    }
+
+    .preset-name {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .preset-tag {
+      font-size: 0.64rem;
+      padding: 0.1rem 0.4rem;
+      border-radius: 0.3rem;
+      background: #1e293b;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .preset-desc {
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    /* Diagnostic Panel */
+    .diag-card {
+      border-left: 4px solid var(--accent-emerald);
+    }
+
+    .diag-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .diag-kicker {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-sky);
+      font-weight: 700;
+    }
+
+    .diag-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 0.15rem;
+    }
+
+    .diag-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 0.45rem;
+      border: 1px solid transparent;
+    }
+
+    .diag-summary {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.85rem;
+    }
+
+    .diag-cols {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    @media (min-width: 680px) {
+      .diag-cols {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .diag-subbox {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.65rem;
+      padding: 0.75rem;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .diag-subbox h4 {
+      font-size: 0.75rem;
+      margin-bottom: 0.3rem;
+    }
+
+    /* Color Utility Themes */
+    .theme-emerald {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+    .theme-rose {
+      background: rgba(244, 63, 94, 0.14);
+      border-color: rgba(244, 63, 94, 0.4);
+      color: #fda4af;
+    }
+    .theme-sky {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+    }
+    .theme-amber {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+    }
+
+    .text-emerald { color: #34d399; }
+    .text-rose { color: #fb7185; }
+    .text-sky { color: #38bdf8; }
+    .text-amber { color: #fbbf24; }
+    .text-purple { color: #c084fc; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.8);
+      backdrop-filter: blur(6px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 1rem;
+      max-width: 720px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.35rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 1rem;
+    }
+
+    .dl-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin: 0.9rem 0;
+    }
+
+    @media (min-width: 560px) {
+      .dl-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .dl-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: 0.75rem;
+      padding: 0.85rem;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text-primary);
+      transition: all 0.15s ease;
+    }
+
+    .dl-card:hover {
+      border-color: var(--accent-sky);
+      background: #0f192e;
+    }
+
+    .code-block {
+      background: #060a12;
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.65rem;
+      padding: 0.85rem;
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      overflow-x: auto;
+      white-space: pre;
+      line-height: 1.55;
+      margin-top: 0.5rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: #0f172a;
+      border: 1px solid var(--accent-sky);
+      color: var(--text-primary);
+      padding: 0.6rem 1rem;
+      border-radius: 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header with Centered First-Line Motto & Language Selector -->
+  <header>
+    <div class="motto-bar" id="motto-banner">
+      «Tecnósfera al servicio de la Biósfera.» <span class="sep">—</span> «La Paz Es El Camino.»
+    </div>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3h6M10 3v5.5L5.5 17A2 2 0 0 0 7.2 20h9.6a2 2 0 0 0 1.7-3L14 8.5V3"/>
+            <path d="M7.5 14h9"/>
+            <circle cx="11" cy="17" r="1" fill="currentColor"/>
+            <circle cx="14" cy="15.5" r="0.8" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">
+            <h1>Acid-Base-Buffer-Lab</h1>
+            <span class="badge-version mono">Henderson-Hasselbalch · Davenport</span>
+          </div>
+          <p class="brand-sub" id="ui-subtitle">
+            Laboratorio Interactivo de Fisiología Ácido-Base y Gasometría Arterial
+          </p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Segmented Trilingual Selector -->
+        <div class="lang-switcher" role="group" aria-label="Language selector">
+          <button class="lang-btn active" data-lang="es">ES</button>
+          <button class="lang-btn" data-lang="fr">FR</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <button class="btn" id="btn-reset">
+          <span class="text-emerald">↺</span>
+          <span id="ui-btn-reset">Normal (7.40)</span>
+        </button>
+
+        <button class="btn btn-sky" id="btn-open-export">
+          <span>⬇</span>
+          <span id="ui-btn-export">GitHub Pages / Export</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Interactive Laboratory -->
+  <main>
+    <!-- LEFT COLUMN: Controls, Mathematical Breakdown & Electrolytes -->
+    <div class="col-stack">
+
+      <!-- Card 1: Primary Buffer System Controls -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <span class="dot" style="background: var(--accent-sky);"></span>
+            <span id="ui-sec-controls">Variables Primarias del Tampón</span>
+          </h2>
+          <span class="card-meta mono" id="ui-open-sys">Sistema Abierto (37 °C)</span>
+        </div>
+
+        <!-- PaCO2 Control -->
+        <div class="control-box">
+          <div class="control-top">
+            <div>
+              <label for="slider-pco2" class="control-label text-sky">
+                PaCO₂ <span class="card-meta" id="ui-pco2-role">(Componente Respiratorio / Pulmón)</span>
+              </label>
+              <span class="control-sub" id="ui-pco2-range">Normal: 35.0 – 45.0 mmHg · Ácido volátil</span>
+            </div>
+            <div class="num-group">
+              <input type="number" id="input-pco2" min="10" max="110" step="0.5" value="40.0" />
+              <span class="card-meta mono">mmHg</span>
+            </div>
+          </div>
+          <input type="range" id="slider-pco2" min="10" max="110" step="0.5" value="40.0"
+            style="--thumb-color: #38bdf8; --thumb-glow: rgba(56,189,248,0.5);" />
+          <div class="range-ticks mono">
+            <span id="ui-tick-hyper">10 (Hiperventilación)</span>
+            <span class="text-emerald">40.0</span>
+            <span id="ui-tick-hypo">110 (Hipoventilación)</span>
+          </div>
+        </div>
+
+        <!-- [HCO3-] Control -->
+        <div class="control-box">
+          <div class="control-top">
+            <div>
+              <label for="slider-hco3" class="control-label text-amber">
+                [HCO₃⁻] <span class="card-meta" id="ui-hco3-role">(Componente Metabólico / Riñón)</span>
+              </label>
+              <span class="control-sub" id="ui-hco3-range">Normal: 22.0 – 26.0 mEq/L · Base conjugada</span>
+            </div>
+            <div class="num-group">
+              <input type="number" id="input-hco3" min="4" max="50" step="0.5" value="24.0" />
+              <span class="card-meta mono">mEq/L</span>
+            </div>
+          </div>
+          <input type="range" id="slider-hco3" min="4" max="50" step="0.5" value="24.0"
+            style="--thumb-color: #f59e0b; --thumb-glow: rgba(245,158,11,0.5);" />
+          <div class="range-ticks mono">
+            <span id="ui-tick-depl">4 (Depleción base)</span>
+            <span class="text-emerald">24.0</span>
+            <span id="ui-tick-exc">50 (Exceso base)</span>
+          </div>
+        </div>
+
+        <button class="btn btn-emerald" id="btn-compensate">
+          <span>⚡</span>
+          <span id="ui-btn-comp">Simular Compensación Fisiológica Esperada</span>
+        </button>
+        <p class="card-meta" style="text-align: center; margin-top: 0.45rem;" id="ui-comp-hint">
+          Calcula la respuesta renal o pulmonar esperada y traza el vector en el diagrama
+        </p>
+      </section>
+
+      <!-- Card 2: Live Henderson-Hasselbalch Mathematical Modeling -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <span class="dot" style="background: var(--accent-emerald);"></span>
+            <span id="ui-sec-math">Modelado Matemático en Tiempo Real</span>
+          </h2>
+          <span class="card-meta mono">pKa = 6.10 · α = 0.0306</span>
+        </div>
+
+        <div class="eq-box mono">
+          <div class="card-meta">pH = pK<sub>a</sub> + log₁₀ ( [HCO₃⁻] / (α · PaCO₂) )</div>
+          <div class="eq-row">
+            pH = <span class="card-meta">6.10</span> + log₁₀ (
+            <span id="eq-hco3" class="text-amber">24.0</span> /
+            (0.0306 × <span id="eq-pco2" class="text-sky">40.0</span>) )
+          </div>
+          <div class="eq-row">
+            pH = <span class="card-meta">6.10</span> + log₁₀ (
+            <span id="eq-hco3-2" class="text-amber">24.0</span> /
+            <span id="eq-h2co3" class="text-sky">1.22</span> ) =
+            <span class="card-meta">6.10</span> + log₁₀(<span id="eq-ratio" class="text-purple">19.61</span>)
+          </div>
+          <div class="eq-result-row">
+            <span>pH = 6.10 + (<span id="eq-log" class="text-purple">+1.292</span>)</span>
+            <span id="eq-ph-badge" class="ph-pill theme-emerald">pH = <span id="eq-ph">7.39</span></span>
+          </div>
+        </div>
+
+        <div class="ratio-section">
+          <div class="ratio-header">
+            <span id="ui-ratio-title">Relación Base / Ácido ([HCO₃⁻] : [CO₂ disuelto])</span>
+            <span id="ratio-label" class="mono text-purple" style="font-weight: 700;">19.6 : 1</span>
+          </div>
+          <div class="ratio-track">
+            <div id="bar-base" class="ratio-base" style="width: 95.1%;"></div>
+            <div id="bar-acid" class="ratio-acid" style="width: 4.9%;"></div>
+          </div>
+          <div class="range-ticks mono" style="margin-top: 0.3rem;">
+            <span>[HCO₃⁻]: <strong id="val-base-mmol" class="text-amber">24.00</strong> mmol/L</span>
+            <span>[CO₂<sub>dis</sub>]: <strong id="val-acid-mmol" class="text-sky">1.22</strong> mmol/L</span>
+          </div>
+        </div>
+
+        <div class="mini-grid-2">
+          <div class="mini-stat">
+            <div class="mini-stat-label" id="ui-h-exact-lbl">[H⁺] Exacto (10<sup>9−pH</sup>)</div>
+            <div class="mini-stat-val mono"><span id="val-h-exact">40.5</span> <span class="card-meta">nmol/L</span></div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">Kassirer-Bleich (24·PaCO₂/HCO₃⁻)</div>
+            <div class="mini-stat-val mono"><span id="val-h-kb">40.0</span> <span class="card-meta">nmol/L</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 3: Ionogram, Anion Gap & Delta-Delta Ratio -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <span class="dot" style="background: var(--accent-amber);"></span>
+            <span id="ui-sec-ag">Ionograma, Anion Gap y Cociente Δ/Δ</span>
+          </h2>
+          <span class="card-meta mono">AG: 8 – 12 mEq/L</span>
+        </div>
+
+        <div class="electro-grid">
+          <div class="electro-item">
+            <label for="input-na">Na⁺ (mEq/L)</label>
+            <input type="number" id="input-na" value="140" min="110" max="170" step="1" />
+          </div>
+          <div class="electro-item">
+            <label for="input-cl">Cl⁻ (mEq/L)</label>
+            <input type="number" id="input-cl" value="104" min="70" max="135" step="1" />
+          </div>
+          <div class="electro-item">
+            <label>Anion Gap (AG)</label>
+            <div class="mono" style="font-size: 0.95rem; font-weight: 800; padding-top: 0.2rem;">
+              <span id="val-ag" class="text-emerald">12.0</span> <span class="card-meta">mEq/L</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="ag-interpretation" class="ag-note"></div>
+      </section>
+
+    </div>
+
+    <!-- RIGHT COLUMN: Systemic pH Scale, Davenport Canvas, Clinical Presets & Diagnosis -->
+    <div class="col-stack">
+
+      <!-- Card 4: Systemic pH Scale -->
+      <section class="card">
+        <div class="hero-ph-header">
+          <div>
+            <h2 class="card-title" id="ui-sec-phscale">pH Arterial Sistémico y Ventana Biológica</h2>
+            <p class="card-meta" id="ui-phscale-sub">Rango compatible con la vida y catálisis enzimática humana (6.80 – 7.80)</p>
+          </div>
+          <div class="hero-ph-right">
+            <div style="text-align: right;">
+              <div class="card-meta" style="text-transform: uppercase; font-size: 0.65rem;" id="ui-state-lbl">Estado Ácido-Base</div>
+              <div id="status-badge" class="text-emerald" style="font-size: 0.85rem; font-weight: 800;">HOMEOSTASIS NORMAL</div>
+            </div>
+            <div id="hero-ph-box" class="hero-ph-box mono theme-emerald">7.39</div>
+          </div>
+        </div>
+
+        <div class="ph-scale-wrap">
+          <div id="ph-pointer" class="ph-pointer" style="left: 59%;">
+            <span id="ph-pointer-label" class="ph-pointer-tag mono">7.39</span>
+            <div class="ph-pointer-arrow"></div>
+          </div>
+          <div class="ph-gradient-bar">
+            <div style="width: 55%; background: linear-gradient(90deg, #9f1239, #f43f5e, #f59e0b);"></div>
+            <div style="width: 10%; background: #10b981; box-shadow: 0 0 10px #10b981;"></div>
+            <div style="width: 35%; background: linear-gradient(90deg, #38bdf8, #6366f1, #6b21a8);"></div>
+          </div>
+          <div class="ph-ticks mono">
+            <span style="left: 0;" id="ui-tick-death-low">6.80 (Crítico)</span>
+            <span style="left: 55%; transform: translateX(-50%);">7.35</span>
+            <span style="left: 60%; transform: translateX(-50%); color: #34d399; font-weight: 700;">7.40</span>
+            <span style="left: 65%; transform: translateX(-50%);">7.45</span>
+            <span style="right: 0;" id="ui-tick-death-high">7.80 (Crítico)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 5: Interactive Davenport Diagram (HTML5 Canvas) -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">
+              <span class="dot" style="background: var(--accent-purple);"></span>
+              <span id="ui-sec-dav">Diagrama de Davenport Interactivo ([HCO₃⁻] vs pH)</span>
+            </h2>
+            <p class="card-meta" id="ui-dav-sub">Haz clic o arrastra el punto en el plano para manipular PaCO₂, [HCO₃⁻] y pH directamente</p>
+          </div>
+          <button class="btn" id="btn-clear-trail" style="font-size: 0.7rem; padding: 0.3rem 0.6rem;">
+            <span id="ui-btn-clear">Limpiar vector</span>
+          </button>
+        </div>
+
+        <div class="canvas-container">
+          <canvas id="davenport-canvas"></canvas>
+          <div class="canvas-legend">
+            <div class="legend-row">
+              <span style="width: 14px; height: 2px; background: #38bdf8; display: inline-block;"></span>
+              <span id="ui-leg-iso">Isobaras PaCO₂ (mmHg)</span>
+            </div>
+            <div class="legend-row">
+              <span style="width: 14px; height: 2px; border-bottom: 2px dashed #f59e0b; display: inline-block;"></span>
+              <span id="ui-leg-buf">Línea Amortiguadora Normal (Buffer Line)</span>
+            </div>
+            <div class="legend-row">
+              <span style="width: 9px; height: 9px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
+              <span id="ui-leg-pt">Estado Actual / Vector Compensación</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 6: Clinical Case Presets -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="ui-sec-presets">Escenarios Clínicos y Fisiopatológicos</h2>
+          <span class="card-meta" id="ui-presets-sub">Selecciona un caso clínico</span>
+        </div>
+        <div class="presets-grid" id="presets-grid"></div>
+      </section>
+
+      <!-- Card 7: Pathophysiological Reasoning & Didactic Engine -->
+      <section class="card diag-card" id="diagnostic-card">
+        <div class="diag-header">
+          <div>
+            <div class="diag-kicker" id="ui-diag-kicker">Interpretación Fisiopatológica Razonada</div>
+            <h3 class="diag-title" id="diag-title">Equilibrio Ácido-Base Fisiológico Normal</h3>
+          </div>
+          <span class="diag-badge theme-emerald" id="diag-comp-badge">Sin Trastorno</span>
+        </div>
+
+        <p class="diag-summary" id="diag-summary"></p>
+
+        <div class="diag-cols">
+          <div class="diag-subbox">
+            <h4 class="text-sky" id="ui-diag-comp-hdr">Evaluación Matemática de Compensación</h4>
+            <div id="diag-math-comp"></div>
+          </div>
+          <div class="diag-subbox">
+            <h4 class="text-amber" id="ui-diag-did-hdr">Principio Bioquímico (Sistema Abierto)</h4>
+            <div id="diag-didactic"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- GitHub Pages & Repository Exporter Modal -->
+  <div class="modal-backdrop" id="export-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 style="font-size: 1rem; font-weight: 700;" id="ui-mod-title">Exportar Repositorio &amp; GitHub Pages (Usuario: sil)</h3>
+        <button class="btn" id="btn-close-modal" style="padding: 0.25rem 0.55rem;">✕</button>
+      </div>
+
+      <p style="font-size: 0.82rem; color: var(--text-secondary);" id="ui-mod-desc">
+        Aplicación 100% autocontenida (cero dependencias externas) lista para ejecutarse offline o publicarse directamente en GitHub Pages.
+      </p>
+
+      <div class="dl-grid">
+        <button class="dl-card" id="btn-dl-html">
+          <div class="text-sky" style="font-weight: 700; font-size: 0.85rem;">1. Descargar index.html</div>
+          <div class="card-meta" style="margin-top: 0.25rem;" id="ui-dl-html-sub">Simulador completo trilingüe (ES/FR/EN) con Canvas</div>
+        </button>
+        <button class="dl-card" id="btn-dl-readme">
+          <div class="text-emerald" style="font-weight: 700; font-size: 0.85rem;">2. Descargar README.md</div>
+          <div class="card-meta" style="margin-top: 0.25rem;" id="ui-dl-readme-sub">Documentación académica trilingüe con enlace a GitHub Pages</div>
+        </button>
+      </div>
+
+      <div style="margin-top: 0.75rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: 0.76rem; font-weight: 700; color: var(--text-secondary);" id="ui-wsl-title">Comandos para terminal WSL (desde descargas de Windows /mnt/c/Users/sil/Downloads):</span>
+          <button class="btn btn-sky" id="btn-copy-wsl" style="font-size: 0.7rem; padding: 0.25rem 0.55rem;">Copiar comandos</button>
+        </div>
+        <pre class="code-block mono" id="wsl-commands-text">mkdir -p ~/Acid-Base-Buffer-Lab && cd ~/Acid-Base-Buffer-Lab
+cp /mnt/c/Users/sil/Downloads/index.html /mnt/c/Users/sil/Downloads/README.md .
+git init -b main
+git add index.html README.md
+git commit -m "feat: trilingual Acid-Base-Buffer-Lab with Davenport diagram"
+# Crear repo en GitHub (usuario: sil) y subir:
+gh repo create Acid-Base-Buffer-Lab --public --source=. --remote=origin --push
+# Activar GitHub Pages en rama main (raíz /):
+gh api -X POST repos/sil/Acid-Base-Buffer-Lab/pages -f source='{"branch":"main","path":"/"}'
+# Tu web quedará publicada en: https://sil.github.io/Acid-Base-Buffer-Lab/</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">OK</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // BIOCHEMICAL CONSTANTS (37 °C Arterial Blood Plasma)
+      // =========================================================================
+      const PKA = 6.10;
+      const ALPHA_CO2 = 0.0306; // mmol / (L * mmHg)
+      const NORMAL_PCO2 = 40.0;
+      const NORMAL_HCO3 = 24.0;
+      const NORMAL_PH = PKA + Math.log10(NORMAL_HCO3 / (ALPHA_CO2 * NORMAL_PCO2)); // ~7.391
+      const BUFFER_SLOPE = -25.0; // Non-bicarbonate buffer slope (mEq/L per pH unit)
+
+      // =========================================================================
+      // TRILINGUAL i18n DICTIONARY (ESPAÑOL / FRANÇAIS / ENGLISH)
+      // =========================================================================
+      const I18N = {
+        es: {
+          motto: '«Tecnósfera al servicio de la Biósfera.» <span class="sep">—</span> «La Paz Es El Camino.»',
+          subtitle: 'Laboratorio Interactivo de Fisiología Ácido-Base y Gasometría Arterial',
+          btnReset: 'Normal (7.40)',
+          btnExport: 'GitHub Pages / Export',
+          secControls: 'Variables Primarias del Tampón',
+          openSys: 'Sistema Abierto (37 °C)',
+          pco2Role: '(Componente Respiratorio / Pulmón)',
+          pco2Range: 'Normal: 35.0 – 45.0 mmHg · Ácido volátil',
+          tickHyper: '10 (Hiperventilación)',
+          tickHypo: '110 (Hipoventilación)',
+          hco3Role: '(Componente Metabólico / Riñón)',
+          hco3Range: 'Normal: 22.0 – 26.0 mEq/L · Base conjugada',
+          tickDepl: '4 (Depleción base)',
+          tickExc: '50 (Exceso base)',
+          btnComp: 'Simular Compensación Fisiológica Esperada',
+          compHint: 'Calcula la respuesta renal o pulmonar esperada y traza el vector en el diagrama',
+          secMath: 'Modelado Matemático en Tiempo Real',
+          ratioTitle: 'Relación Base / Ácido ([HCO₃⁻] : [CO₂ disuelto])',
+          hExactLbl: '[H⁺] Exacto (10⁹⁻ᵖᴴ)',
+          secAg: 'Ionograma, Anion Gap y Cociente Δ/Δ',
+          secPhScale: 'pH Arterial Sistémico y Ventana Biológica',
+          phScaleSub: 'Rango compatible con la vida y catálisis enzimática humana (6.80 – 7.80)',
+          stateLbl: 'Estado Ácido-Base',
+          tickDeathLow: '6.80 (Crítico)',
+          tickDeathHigh: '7.80 (Crítico)',
+          secDav: 'Diagrama de Davenport Interactivo ([HCO₃⁻] vs pH)',
+          davSub: 'Haz clic o arrastra el punto en el plano para manipular PaCO₂, [HCO₃⁻] y pH directamente',
+          btnClear: 'Limpiar vector',
+          legIso: 'Isobaras PaCO₂ (mmHg)',
+          legBuf: 'Línea Amortiguadora Normal (Buffer Line)',
+          legPt: 'Estado Actual / Vector Compensación',
+          secPresets: 'Escenarios Clínicos y Fisiopatológicos',
+          presetsSub: 'Selecciona un caso clínico',
+          diagKicker: 'Interpretación Fisiopatológica Razonada',
+          diagCompHdr: 'Evaluación Matemática de Compensación',
+          diagDidHdr: 'Principio Bioquímico (Sistema Abierto)',
+          modTitle: 'Exportar Repositorio & GitHub Pages (Usuario: sil)',
+          modDesc: 'Aplicación 100% autocontenida (cero dependencias externas) lista para ejecutarse offline o publicarse directamente en GitHub Pages.',
+          dlHtmlSub: 'Simulador completo trilingüe (ES/FR/EN) con Canvas',
+          dlReadmeSub: 'Documentación académica trilingüe con enlace a GitHub Pages',
+          wslTitle: 'Comandos para terminal WSL (desde descargas de Windows /mnt/c/Users/sil/Downloads):',
+          // Canvas Quadrant & Axis Labels
+          axPh: 'pH Arterial',
+          axHco3: '[HCO₃⁻] Plasmático (mEq/L)',
+          bufLabel: 'Línea Tampón Normal',
+          qRespAcid: 'ACIDOSIS RESPIRATORIA',
+          qMetAcid: 'ACIDOSIS METABÓLICA',
+          qMetAlk: 'ALCALOSIS METABÓLICA',
+          qRespAlk: 'ALCALOSIS RESPIRATORIA',
+          // Toasts & Dynamic Messages
+          toastNormal: 'El sistema ya se encuentra en homeostasis normal.',
+          toastAlreadyComp: 'Los parámetros ya muestran un equilibrio compensado.',
+          toastReset: 'Homeostasis basal restaurada (PaCO₂ 40 mmHg, HCO₃⁻ 24 mEq/L)',
+          toastClear: 'Vector de trayectoria limpiado',
+          toastPreset: 'Caso cargado: ',
+          toastCopied: 'Comandos WSL copiados al portapapeles',
+          compRenalMsg: (v) => `Compensación renal crónica simulada: [HCO₃⁻] → ${v} mEq/L`,
+          compWinterMsg: (v) => `Compensación pulmonar (Fórmula de Winter): PaCO₂ → ${v} mmHg`,
+          compMetAlkMsg: (v) => `Hipoventilación compensatoria simulada: PaCO₂ → ${v} mmHg`,
+          // Anion Gap & Delta-Delta
+          agHigh: (ag, ddText) => `<strong class="text-rose">Anion Gap Elevado (${ag} mEq/L):</strong> Acumulación de ácidos no medidos (lactato, cetoácidos, uremia, tóxicos). ${ddText}`,
+          agLow: (ag) => `<strong class="text-sky">Anion Gap Bajo (${ag} mEq/L):</strong> Sugiere hipoalbuminemia severa o paraproteinemia.`,
+          agNorm: (ag) => `<strong class="text-emerald">Anion Gap Normal (${ag} mEq/L):</strong> Electroneutralidad conservada; si hay acidosis metabólica es <em>hiperclorémica</em>.`,
+          ddHighGap: (dd) => `Cociente Δ/Δ = <strong>${dd}</strong> (>2.0: sugiere alcalosis metabólica sobreañadida o acidosis respiratoria crónica previa).`,
+          ddNormGap: (dd) => `Cociente Δ/Δ = <strong>${dd}</strong> (1.0–2.0: acidosis metabólica pura con AG elevado).`,
+          ddLowGap: (dd) => `Cociente Δ/Δ = <strong>${dd}</strong> (<1.0: sugiere acidosis hiperclorémica coexistente).`,
+          // Presets
+          presets: [
+            { id: 'normal', name: 'Homeostasis Normal', tag: 'Basal', pco2: 40.0, hco3: 24.0, na: 140, cl: 104, desc: 'Relación ~20:1, PaCO₂ 40 mmHg, HCO₃⁻ 24 mEq/L' },
+            { id: 'dka_uncomp', name: 'Cetoacidosis Diabética (Aguda)', tag: 'AG Elevado', pco2: 40.0, hco3: 12.0, na: 140, cl: 104, desc: 'Depleción aguda de HCO₃⁻ antes de iniciar compensación pulmonar (AG = 24)' },
+            { id: 'dka_comp', name: 'Acidosis Metabólica Compensada', tag: 'Kussmaul', pco2: 26.0, hco3: 12.0, na: 140, cl: 104, desc: 'Hiperventilación compensatoria (Winter: PaCO₂ = 1.5×12 + 8 = 26 mmHg)' },
+            { id: 'copd_acute', name: 'EPOC Agudizado (Acidosis Resp. Aguda)', tag: 'Hipercapnia', pco2: 65.0, hco3: 26.5, na: 140, cl: 102, desc: 'Retención aguda de CO₂ (+1 mEq/L HCO₃⁻ por cada +10 mmHg PaCO₂)' },
+            { id: 'copd_chronic', name: 'EPOC Crónico Compensado', tag: 'Retención Renal', pco2: 65.0, hco3: 33.0, na: 140, cl: 95, desc: 'Compensación renal crónica (+3.5 mEq/L HCO₃⁻ por cada +10 mmHg PaCO₂)' },
+            { id: 'hypervent', name: 'Hiperventilación Aguda / Ansiedad', tag: 'Alcalosis Resp.', pco2: 22.0, hco3: 20.5, na: 140, cl: 107, desc: 'Barrido alveolar de CO₂ (−2 mEq/L HCO₃⁻ por cada −10 mmHg PaCO₂)' },
+            { id: 'vomiting', name: 'Vómitos Severos (Alcalosis Metabólica)', tag: 'Pérdida HCl', pco2: 48.5, hco3: 36.0, na: 140, cl: 90, desc: 'Exceso de base + hipoventilación compensatoria (ΔPaCO₂ ≈ 0.7 × ΔHCO₃⁻)' },
+            { id: 'mixed', name: 'Trastorno Mixto Grave', tag: 'Paro Cardiorresp.', pco2: 62.0, hco3: 13.0, na: 140, cl: 103, desc: 'Acidosis respiratoria + acidosis láctica simultáneas (pH < 7.00)' }
+          ],
+          // Diagnostic states
+          diag: {
+            normalStatus: 'HOMEOSTASIS NORMAL',
+            normalTitle: 'Equilibrio Ácido-Base Fisiológico Normal',
+            normalBadge: 'Sin Trastorno',
+            normalSummary: (hco3, pco2, ratio, ph) => `La relación entre el bicarbonato plasmático (${hco3} mEq/L) y el CO₂ disuelto (0.0306 × ${pco2} = ${(ALPHA_CO2 * pco2).toFixed(2)} mmol/L) es ${ratio}:1, manteniendo el pH arterial en ${ph}.`,
+            normalComp: 'No se requiere compensación pulmonar ni renal. Ambos sistemas reguladores operan en su punto de ajuste basal.',
+            normalDid: 'Aunque el pKₐ del par HCO₃⁻/CO₂ es 6.10, es el tampón extracelular más eficaz porque funciona como un <strong>sistema abierto</strong>: los pulmones regulan la PaCO₂ en minutos y los riñones el [HCO₃⁻] en días.',
+            acidStatus: (ph) => ph < 7.10 ? 'ACIDEMIA SEVERA CRÍTICA' : 'ACIDEMIA (pH < 7.35)',
+            alkStatus: (ph) => ph > 7.65 ? 'ALCALEMIA SEVERA CRÍTICA' : 'ALCALEMIA (pH > 7.45)',
+            compStatus: 'pH NORMAL COMPENSADO / MIXTO',
+            mixedAcidTitle: 'Trastorno Mixto: Acidosis Respiratoria + Acidosis Metabólica',
+            mixedAcidBadge: 'Trastorno Mixto',
+            mixedAcidSum: (pco2, hco3, ph) => `Coexisten hipercapnia (PaCO₂ = ${pco2} mmHg) e hipobicarbonatemia ([HCO₃⁻] = ${hco3} mEq/L). Ambos vectores desplazan el pH hacia la acidemia grave (${ph}).`,
+            mixedAcidComp: 'Ausencia de compensación: los dos componentes se desplazan en direcciones opuestas respecto al equilibrio, sumando sus efectos acidificantes.',
+            mixedAcidDid: 'La caída simultánea del numerador [HCO₃⁻] y el aumento del denominador PaCO₂ desploma el cociente logarítmico, llevando rápidamente a pH incompatibles con la vida.',
+            respAcidTitle: (chr) => chr ? 'Acidosis Respiratoria Crónica (Compensación Renal)' : 'Acidosis Respiratoria Aguda (No Compensada)',
+            respAcidBadge: (chr) => chr ? 'Compensación Renal Activa' : 'Fase Aguda',
+            respAcidSum: (pco2, ph) => `La hipoventilación alveolar retiene CO₂ (PaCO₂ = ${pco2} mmHg), elevando [CO₂ disuelto] a ${(ALPHA_CO2 * pco2).toFixed(2)} mmol/L y reduciendo el pH a ${ph}.`,
+            respAcidComp: (dp, ac, ch, cur) => `Para ΔPaCO₂ = +${dp} mmHg:<br>• [HCO₃⁻] esperado agudo (+0.1×Δ): <strong>${ac} mEq/L</strong><br>• [HCO₃⁻] esperado crónico (+0.35×Δ): <strong>${ch} mEq/L</strong> (Actual: ${cur}).`,
+            respAcidDid: 'En fase aguda, el tampón bicarbonato no puede amortiguar al propio CO₂; la ligera elevación de HCO₃⁻ proviene exclusivamente de los <strong>tampones intracelulares no-bicarbonato</strong> (hemoglobina).',
+            metAcidTitle: (comp, pco2, wMax) => comp ? 'Acidosis Metabólica con Compensación Respiratoria Adecuada' : (pco2 > wMax ? 'Acidosis Metabólica + Acidosis Respiratoria Sobreañadida' : 'Acidosis Metabólica + Alcalosis Respiratoria'),
+            metAcidBadge: (comp) => comp ? 'Winter Adecuado' : 'Compensación Inadecuada',
+            metAcidSum: (hco3, ratio, ph) => `La pérdida o consumo de bicarbonato ([HCO₃⁻] = ${hco3} mEq/L) reduce la relación base/ácido a ${ratio}:1, produciendo acidemia (pH ${ph}).`,
+            metAcidComp: (hco3, wMin, wMax, pco2) => `<strong>Fórmula de Winter:</strong> PaCO₂ esperada = 1.5(${hco3}) + 8 ± 2 = <strong>${wMin} – ${wMax} mmHg</strong> (Actual: ${pco2} mmHg).`,
+            metAcidDid: 'Los quimiorreceptores carotídeos detectan el aumento de [H⁺] y estimulan la ventilación alveolar (respiración de Kussmaul) para exhalar CO₂ y elevar el cociente [HCO₃⁻]/PaCO₂.',
+            mixedAlkTitle: 'Trastorno Mixto: Alcalosis Respiratoria + Alcalosis Metabólica',
+            mixedAlkBadge: 'Trastorno Mixto',
+            mixedAlkSum: (pco2, hco3, ph) => `Coexisten hipocapnia (PaCO₂ = ${pco2} mmHg) y exceso de base ([HCO₃⁻] = ${hco3} mEq/L), elevando el pH arterial a ${ph}.`,
+            mixedAlkComp: 'Doble alcalosis: ambos componentes aumentan el cociente base/ácido de forma sinérgica.',
+            mixedAlkDid: 'La alcalemia severa (>7.60) desplaza a la izquierda la curva de disociación de la oxihemoglobina y reduce el Ca²⁺ iónico plasmático, provocando tetania y arritmias.',
+            respAlkTitle: (chr) => chr ? 'Alcalosis Respiratoria Crónica (Compensada)' : 'Alcalosis Respiratoria Aguda (No Compensada)',
+            respAlkBadge: (chr) => chr ? 'Compensación Renal' : 'Fase Aguda',
+            respAlkSum: (pco2, ratio, ph) => `La hiperventilación alveolar elimina CO₂ (PaCO₂ = ${pco2} mmHg), elevando la relación base/ácido a ${ratio}:1 (pH ${ph}).`,
+            respAlkComp: (dp, ac, ch, cur) => `Para ΔPaCO₂ = ${dp} mmHg:<br>• [HCO₃⁻] esperado agudo (−0.2×Δ): <strong>${ac} mEq/L</strong><br>• [HCO₃⁻] esperado crónico (−0.45×Δ): <strong>${ch} mEq/L</strong> (Actual: ${cur}).`,
+            respAlkDid: 'En la alcalosis respiratoria crónica (ej. gran altitud), el túbulo proximal renal inhibe la reabsorción de HCO₃⁻ para normalizar el pH sistémico.',
+            metAlkTitle: (comp) => comp ? 'Alcalosis Metabólica con Compensación Respiratoria' : 'Alcalosis Metabólica No Compensada / Mixta',
+            metAlkBadge: (comp) => comp ? 'Hipoventilación Compensatoria' : 'Compensación Incompleta',
+            metAlkSum: (hco3, ph) => `El exceso de bicarbonato plasmático ([HCO₃⁻] = ${hco3} mEq/L) eleva el pH arterial a ${ph}.`,
+            metAlkComp: (dh, expP, curP) => `<strong>Compensación esperada:</strong> PaCO₂ ≈ 40 + 0.7 × (${dh}) = <strong>${expP} ± 3 mmHg</strong> (Actual: ${curP} mmHg).`,
+            metAlkDid: 'La hipoventilación compensatoria está fisiológicamente limitada por el estímulo hipóxico: el organismo no puede reducir la ventilación indefinidamente porque caería la PaO₂.',
+            compNormTitle: 'Trastorno Ácido-Base Compensado o Mixto Equilibrado',
+            compNormBadge: 'pH Normal (7.35–7.45)',
+            compNormSum: (ph, pco2, hco3) => `Aunque el pH (${ph}) permanece dentro del rango normal, tanto la PaCO₂ (${pco2} mmHg) como el [HCO₃⁻] (${hco3} mEq/L) están fuera de sus límites basales.`,
+            compNormComp: 'Regla de oro fisiológica: <strong>la compensación rara vez normaliza por completo el pH</strong> (salvo la alcalosis respiratoria crónica). Un pH exactamente en 7.40 con valores extremos sugiere un trastorno mixto.',
+            compNormDid: 'El sistema mantiene el cociente [HCO₃⁻]/(0.0306·PaCO₂) cerca de 20:1 desplazando numerador y denominador en la misma dirección.'
+          }
+        },
+
+        fr: {
+          motto: '«Technosphère au service de la Biosphère.» <span class="sep">—</span> «La Paix Est Le Chemin.»',
+          subtitle: 'Laboratoire Interactif de Physiologie Acido-Basique et Gazométrie Artérielle',
+          btnReset: 'Normal (7.40)',
+          btnExport: 'GitHub Pages / Export',
+          secControls: 'Variables Primaires du Système Tampon',
+          openSys: 'Système Ouvert (37 °C)',
+          pco2Role: '(Composante Respiratoire / Poumon)',
+          pco2Range: 'Normal : 35.0 – 45.0 mmHg · Acide volatil',
+          tickHyper: '10 (Hyperventilation)',
+          tickHypo: '110 (Hypoventilation)',
+          hco3Role: '(Composante Métabolique / Rein)',
+          hco3Range: 'Normal : 22.0 – 26.0 mEq/L · Base conjuguée',
+          tickDepl: '4 (Déplétion base)',
+          tickExc: '50 (Excès de base)',
+          btnComp: 'Simuler la Compensation Physiologique Attendue',
+          compHint: 'Calcule la réponse rénale ou pulmonaire attendue et trace le vecteur sur le diagramme',
+          secMath: 'Modélisation Mathématique en Temps Réel',
+          ratioTitle: 'Rapport Base / Acide ([HCO₃⁻] : [CO₂ dissous])',
+          hExactLbl: '[H⁺] Exact (10⁹⁻ᵖᴴ)',
+          secAg: 'Ionogramme, Trou Anionique (AG) et Rapport Δ/Δ',
+          secPhScale: 'pH Artériel Systémique et Fenêtre Biologique',
+          phScaleSub: 'Plage compatible avec la vie et la catalyse enzymatique humaine (6.80 – 7.80)',
+          stateLbl: 'État Acido-Basique',
+          tickDeathLow: '6.80 (Critique)',
+          tickDeathHigh: '7.80 (Critique)',
+          secDav: 'Diagramme de Davenport Interactif ([HCO₃⁻] vs pH)',
+          davSub: 'Cliquez ou faites glisser le point sur le plan pour manipuler PaCO₂, [HCO₃⁻] et pH',
+          btnClear: 'Effacer le vecteur',
+          legIso: 'Isobares PaCO₂ (mmHg)',
+          legBuf: 'Ligne Tampon Normale (Buffer Line)',
+          legPt: 'État Actuel / Vecteur de Compensation',
+          secPresets: 'Scénarios Cliniques et Physiopathologiques',
+          presetsSub: 'Sélectionnez un cas clinique',
+          diagKicker: 'Interprétation Physiopathologique Raisonnée',
+          diagCompHdr: 'Évaluation Mathématique de la Compensation',
+          diagDidHdr: 'Principe Biochimique (Système Ouvert)',
+          modTitle: 'Exporter le Dépôt & GitHub Pages (Utilisateur : sil)',
+          modDesc: 'Application 100% autonome (zéro dépendance externe) prête à fonctionner hors ligne ou sur GitHub Pages.',
+          dlHtmlSub: 'Simulateur complet trilingue (ES/FR/EN) avec Canvas',
+          dlReadmeSub: 'Documentation académique trilingue avec lien GitHub Pages',
+          wslTitle: 'Commandes pour le terminal WSL (depuis Téléchargements Windows /mnt/c/Users/sil/Downloads) :',
+          axPh: 'pH Artériel',
+          axHco3: '[HCO₃⁻] Plasmatique (mEq/L)',
+          bufLabel: 'Ligne Tampon Normale',
+          qRespAcid: 'ACIDOSE RESPIRATOIRE',
+          qMetAcid: 'ACIDOSE MÉTABOLIQUE',
+          qMetAlk: 'ALCALOSE MÉTABOLIQUE',
+          qRespAlk: 'ALCALOSE RESPIRATOIRE',
+          toastNormal: 'Le système est déjà en homéostasie normale.',
+          toastAlreadyComp: 'Les paramètres présentent déjà un équilibre compensé.',
+          toastReset: 'Homéostasie basale restaurée (PaCO₂ 40 mmHg, HCO₃⁻ 24 mEq/L)',
+          toastClear: 'Vecteur de trajectoire effacé',
+          toastPreset: 'Cas chargé : ',
+          toastCopied: 'Commandes WSL copiées dans le presse-papiers',
+          compRenalMsg: (v) => `Compensation rénale chronique simulée : [HCO₃⁻] → ${v} mEq/L`,
+          compWinterMsg: (v) => `Compensation pulmonaire (Formule de Winter) : PaCO₂ → ${v} mmHg`,
+          compMetAlkMsg: (v) => `Hypoventilation compensatrice simulée : PaCO₂ → ${v} mmHg`,
+          agHigh: (ag, ddText) => `<strong class="text-rose">Trou Anionique Élevé (${ag} mEq/L) :</strong> Accumulation d'acides non mesurés (lactate, cétoacides, urémie, toxiques). ${ddText}`,
+          agLow: (ag) => `<strong class="text-sky">Trou Anionique Bas (${ag} mEq/L) :</strong> Suggère une hypoalbuminémie sévère ou une paraprotéinémie.`,
+          agNorm: (ag) => `<strong class="text-emerald">Trou Anionique Normal (${ag} mEq/L) :</strong> Électroneutralité conservée ; en cas d'acidose métabolique, elle est <em>hyperchlorémique</em>.`,
+          ddHighGap: (dd) => `Rapport Δ/Δ = <strong>${dd}</strong> (>2.0 : suggère une alcalose métabolique associée ou une acidose respiratoire chronique préexistante).`,
+          ddNormGap: (dd) => `Rapport Δ/Δ = <strong>${dd}</strong> (1.0–2.0 : acidose métabolique pure à trou anionique élevé).`,
+          ddLowGap: (dd) => `Rapport Δ/Δ = <strong>${dd}</strong> (<1.0 : suggère une acidose hyperchlorémique coexistante).`,
+          presets: [
+            { id: 'normal', name: 'Homéostasie Normale', tag: 'Basal', pco2: 40.0, hco3: 24.0, na: 140, cl: 104, desc: 'Rapport ~20:1, PaCO₂ 40 mmHg, HCO₃⁻ 24 mEq/L' },
+            { id: 'dka_uncomp', name: 'Acidocétose Diabétique (Aiguë)', tag: 'TA Élevé', pco2: 40.0, hco3: 12.0, na: 140, cl: 104, desc: 'Déplétion aiguë en HCO₃⁻ avant compensation pulmonaire (TA = 24)' },
+            { id: 'dka_comp', name: 'Acidose Métabolique Compensée', tag: 'Kussmaul', pco2: 26.0, hco3: 12.0, na: 140, cl: 104, desc: 'Hyperventilation compensatrice (Winter : PaCO₂ = 1.5×12 + 8 = 26 mmHg)' },
+            { id: 'copd_acute', name: 'BPCO Décompensée (Acidose Resp. Aiguë)', tag: 'Hypercapnie', pco2: 65.0, hco3: 26.5, na: 140, cl: 102, desc: 'Rétention aiguë de CO₂ (+1 mEq/L HCO₃⁻ par +10 mmHg PaCO₂)' },
+            { id: 'copd_chronic', name: 'BPCO Chronique Compensée', tag: 'Rétention Rénale', pco2: 65.0, hco3: 33.0, na: 140, cl: 95, desc: 'Compensation rénale chronique (+3.5 mEq/L HCO₃⁻ par +10 mmHg PaCO₂)' },
+            { id: 'hypervent', name: 'Hyperventilation Aiguë / Anxiété', tag: 'Alcalose Resp.', pco2: 22.0, hco3: 20.5, na: 140, cl: 107, desc: 'Élimination alvéolaire de CO₂ (−2 mEq/L HCO₃⁻ par −10 mmHg PaCO₂)' },
+            { id: 'vomiting', name: 'Vomissements Sévères (Alcalose Métab.)', tag: 'Perte HCl', pco2: 48.5, hco3: 36.0, na: 140, cl: 90, desc: 'Excès de base + hypoventilation compensatrice (ΔPaCO₂ ≈ 0.7 × ΔHCO₃⁻)' },
+            { id: 'mixed', name: 'Trouble Mixte Sévère', tag: 'Arrêt Cardiorespir.', pco2: 62.0, hco3: 13.0, na: 140, cl: 103, desc: 'Acidose respiratoire + acidose lactique simultanées (pH < 7.00)' }
+          ],
+          diag: {
+            normalStatus: 'HOMÉOSTASIE NORMALE',
+            normalTitle: 'Équilibre Acido-Basique Physiologique Normal',
+            normalBadge: 'Aucun Trouble',
+            normalSummary: (hco3, pco2, ratio, ph) => `Le rapport entre le bicarbonate plasmatique (${hco3} mEq/L) et le CO₂ dissous (0.0306 × ${pco2} = ${(ALPHA_CO2 * pco2).toFixed(2)} mmol/L) est de ${ratio}:1, maintenant le pH artériel à ${ph}.`,
+            normalComp: 'Aucune compensation pulmonaire ou rénale requise. Les deux systèmes régulateurs opèrent à leur point de consigne basal.',
+            normalDid: 'Bien que le pKₐ du couple HCO₃⁻/CO₂ soit de 6.10, c’est le tampon extracellulaire le plus efficace car il fonctionne comme un <strong>système ouvert</strong> : les poumons régulent la PaCO₂ en minutes et les reins le [HCO₃⁻] en jours.',
+            acidStatus: (ph) => ph < 7.10 ? 'ACIDÉMIE SÉVÈRE CRITIQUE' : 'ACIDÉMIE (pH < 7.35)',
+            alkStatus: (ph) => ph > 7.65 ? 'ALCALÉMIE SÉVÈRE CRITIQUE' : 'ALCALÉMIE (pH > 7.45)',
+            compStatus: 'pH NORMAL COMPENSÉ / MIXTE',
+            mixedAcidTitle: 'Trouble Mixte : Acidose Respiratoire + Acidose Métabolique',
+            mixedAcidBadge: 'Trouble Mixte',
+            mixedAcidSum: (pco2, hco3, ph) => `Coexistence d'une hypercapnie (PaCO₂ = ${pco2} mmHg) et d'une hypobicarbonatémie ([HCO₃⁻] = ${hco3} mEq/L), entraînant une acidémie sévère (${ph}).`,
+            mixedAcidComp: 'Absence de compensation : les deux composantes évoluent dans des sens opposés vis-à-vis de l’équilibre, additionnant leurs effets acidifiants.',
+            mixedAcidDid: 'La baisse simultanée du numérateur [HCO₃⁻] et la hausse du dénominateur PaCO₂ effondrent le rapport logarithmique vers un pH critique.',
+            respAcidTitle: (chr) => chr ? 'Acidose Respiratoire Chronique (Compensation Rénale)' : 'Acidose Respiratoire Aiguë (Non Compensée)',
+            respAcidBadge: (chr) => chr ? 'Compensation Rénale Active' : 'Phase Aiguë',
+            respAcidSum: (pco2, ph) => `L'hypoventilation alvéolaire retient le CO₂ (PaCO₂ = ${pco2} mmHg), élevant le [CO₂ dissous] à ${(ALPHA_CO2 * pco2).toFixed(2)} mmol/L et abaissant le pH à ${ph}.`,
+            respAcidComp: (dp, ac, ch, cur) => `Pour ΔPaCO₂ = +${dp} mmHg :<br>• [HCO₃⁻] attendu aigu (+0.1×Δ) : <strong>${ac} mEq/L</strong><br>• [HCO₃⁻] attendu chronique (+0.35×Δ) : <strong>${ch} mEq/L</strong> (Actuel : ${cur}).`,
+            respAcidDid: 'En phase aiguë, le tampon bicarbonate ne peut pas tamponner le CO₂ lui-même ; la légère hausse de HCO₃⁻ provient uniquement des <strong>tampons intracellulaires non-bicarbonates</strong> (hémoglobine).',
+            metAcidTitle: (comp, pco2, wMax) => comp ? 'Acidose Métabolique avec Compensation Respiratoire Adéquate' : (pco2 > wMax ? 'Acidose Métabolique + Acidose Respiratoire Surajoutée' : 'Acidose Métabolique + Alcalose Respiratoire'),
+            metAcidBadge: (comp) => comp ? 'Winter Adéquat' : 'Compensation Inadéquate',
+            metAcidSum: (hco3, ratio, ph) => `La perte ou consommation de bicarbonate ([HCO₃⁻] = ${hco3} mEq/L) réduit le rapport base/acide à ${ratio}:1, provoquant une acidémie (pH ${ph}).`,
+            metAcidComp: (hco3, wMin, wMax, pco2) => `<strong>Formule de Winter :</strong> PaCO₂ attendue = 1.5(${hco3}) + 8 ± 2 = <strong>${wMin} – ${wMax} mmHg</strong> (Actuelle : ${pco2} mmHg).`,
+            metAcidDid: 'Les chémorécepteurs carotidiens détectent la hausse des [H⁺] et stimulent la ventilation alvéolaire (dyspnée de Kussmaul) pour éliminer le CO₂.',
+            mixedAlkTitle: 'Trouble Mixte : Alcalose Respiratoire + Alcalose Métabolique',
+            mixedAlkBadge: 'Trouble Mixte',
+            mixedAlkSum: (pco2, hco3, ph) => `Coexistence d'une hypocapnie (PaCO₂ = ${pco2} mmHg) et d'un excès de base ([HCO₃⁻] = ${hco3} mEq/L), élevant le pH artériel à ${ph}.`,
+            mixedAlkComp: 'Double alcalose : les deux composantes augmentent le rapport base/acide de manière synergique.',
+            mixedAlkDid: 'L’alcalémie sévère (>7.60) déplace vers la gauche la courbe de dissociation de l’oxyhémoglobine et diminue le Ca²⁺ ionisé plasmatique (tétanie, arythmies).',
+            respAlkTitle: (chr) => chr ? 'Alcalose Respiratoire Chronique (Compensée)' : 'Alcalose Respiratoire Aiguë (Non Compensée)',
+            respAlkBadge: (chr) => chr ? 'Compensation Rénale' : 'Phase Aiguë',
+            respAlkSum: (pco2, ratio, ph) => `L'hyperventilation alvéolaire élimine le CO₂ (PaCO₂ = ${pco2} mmHg), élevant le rapport base/acide à ${ratio}:1 (pH ${ph}).`,
+            respAlkComp: (dp, ac, ch, cur) => `Pour ΔPaCO₂ = ${dp} mmHg :<br>• [HCO₃⁻] attendu aigu (−0.2×Δ) : <strong>${ac} mEq/L</strong><br>• [HCO₃⁻] attendu chronique (−0.45×Δ) : <strong>${ch} mEq/L</strong> (Actuel : ${cur}).`,
+            respAlkDid: 'Dans l’alcalose respiratoire chronique (ex. haute altitude), le tubule proximal rénal inhibe la réabsorption de HCO₃⁻ pour normaliser le pH.',
+            metAlkTitle: (comp) => comp ? 'Alcalose Métabolique avec Compensation Respiratoire' : 'Alcalose Métabolique Non Compensée / Mixte',
+            metAlkBadge: (comp) => comp ? 'Hypoventilation Compensatrice' : 'Compensation Incomplète',
+            metAlkSum: (hco3, ph) => `L'excès de bicarbonate plasmatique ([HCO₃⁻] = ${hco3} mEq/L) élève le pH artériel à ${ph}.`,
+            metAlkComp: (dh, expP, curP) => `<strong>Compensation attendue :</strong> PaCO₂ ≈ 40 + 0.7 × (${dh}) = <strong>${expP} ± 3 mmHg</strong> (Actuelle : ${curP} mmHg).`,
+            metAlkDid: 'L’hypoventilation compensatrice est physiologiquement limitée par le stimulus hypoxique : l’organisme ne peut pas réduire la ventilation indéfiniment sans chuter en PaO₂.',
+            compNormTitle: 'Trouble Acido-Basique Compensé ou Mixte Équilibré',
+            compNormBadge: 'pH Normal (7.35–7.45)',
+            compNormSum: (ph, pco2, hco3) => `Bien que le pH (${ph}) reste dans la plage normale, la PaCO₂ (${pco2} mmHg) et le [HCO₃⁻] (${hco3} mEq/L) sont tous deux hors de leurs valeurs basales.`,
+            compNormComp: 'Règle d’or physiologique : <strong>la compensation normalise rarement complètement le pH</strong> (sauf l’alcalose respiratoire chronique). Un pH à 7.40 avec des valeurs extrêmes évoque un trouble mixte.',
+            compNormDid: 'Le système maintient le rapport [HCO₃⁻]/(0.0306·PaCO₂) proche de 20:1 en déplaçant numérateur et dénominateur dans le même sens.'
+          }
+        },
+
+        en: {
+          motto: '«Technosphere at the service of the Biosphere.» <span class="sep">—</span> «Peace Is The Way.»',
+          subtitle: 'Interactive Acid-Base Physiology & Arterial Blood Gas Laboratory',
+          btnReset: 'Normal (7.40)',
+          btnExport: 'GitHub Pages / Export',
+          secControls: 'Primary Buffer Variables',
+          openSys: 'Open System (37 °C)',
+          pco2Role: '(Respiratory Component / Lungs)',
+          pco2Range: 'Normal: 35.0 – 45.0 mmHg · Volatile acid',
+          tickHyper: '10 (Hyperventilation)',
+          tickHypo: '110 (Hypoventilation)',
+          hco3Role: '(Metabolic Component / Kidneys)',
+          hco3Range: 'Normal: 22.0 – 26.0 mEq/L · Conjugate base',
+          tickDepl: '4 (Base depletion)',
+          tickExc: '50 (Base excess)',
+          btnComp: 'Simulate Expected Physiological Compensation',
+          compHint: 'Computes expected renal or respiratory compensation and plots the vector trajectory',
+          secMath: 'Real-Time Mathematical Modeling',
+          ratioTitle: 'Base / Acid Ratio ([HCO₃⁻] : [Dissolved CO₂])',
+          hExactLbl: 'Exact [H⁺] (10⁹⁻ᵖᴴ)',
+          secAg: 'Ionogram, Anion Gap & Delta-Delta Ratio',
+          secPhScale: 'Systemic Arterial pH & Biological Window',
+          phScaleSub: 'Range compatible with human life and enzymatic catalysis (6.80 – 7.80)',
+          stateLbl: 'Acid-Base Status',
+          tickDeathLow: '6.80 (Critical)',
+          tickDeathHigh: '7.80 (Critical)',
+          secDav: 'Interactive Davenport Diagram ([HCO₃⁻] vs pH)',
+          davSub: 'Click or drag the state point directly on the plane to manipulate PaCO₂, [HCO₃⁻], and pH',
+          btnClear: 'Clear vector',
+          legIso: 'PaCO₂ Isobars (mmHg)',
+          legBuf: 'Normal Non-Bicarbonate Buffer Line',
+          legPt: 'Current State / Compensation Vector',
+          secPresets: 'Clinical & Pathophysiological Scenarios',
+          presetsSub: 'Select a clinical case',
+          diagKicker: 'Reasoned Pathophysiological Interpretation',
+          diagCompHdr: 'Mathematical Compensation Assessment',
+          diagDidHdr: 'Biochemical Principle (Open System)',
+          modTitle: 'Export Repository & GitHub Pages (User: sil)',
+          modDesc: '100% self-contained application (zero external dependencies) ready to run offline or deploy directly to GitHub Pages.',
+          dlHtmlSub: 'Complete trilingual simulator (ES/FR/EN) with Canvas',
+          dlReadmeSub: 'Trilingual academic documentation with GitHub Pages link',
+          wslTitle: 'WSL terminal commands (from Windows Downloads /mnt/c/Users/sil/Downloads):',
+          axPh: 'Arterial pH',
+          axHco3: 'Plasma [HCO₃⁻] (mEq/L)',
+          bufLabel: 'Normal Buffer Line',
+          qRespAcid: 'RESPIRATORY ACIDOSIS',
+          qMetAcid: 'METABOLIC ACIDOSIS',
+          qMetAlk: 'METABOLIC ALKALOSIS',
+          qRespAlk: 'RESPIRATORY ALKALOSIS',
+          toastNormal: 'System is already at normal physiological baseline.',
+          toastAlreadyComp: 'Parameters already reflect a compensated equilibrium.',
+          toastReset: 'Baseline homeostasis restored (PaCO₂ 40 mmHg, HCO₃⁻ 24 mEq/L)',
+          toastClear: 'Trajectory vector cleared',
+          toastPreset: 'Loaded case: ',
+          toastCopied: 'WSL commands copied to clipboard',
+          compRenalMsg: (v) => `Chronic renal compensation simulated: [HCO₃⁻] → ${v} mEq/L`,
+          compWinterMsg: (v) => `Pulmonary compensation (Winter's Formula): PaCO₂ → ${v} mmHg`,
+          compMetAlkMsg: (v) => `Compensatory hypoventilation simulated: PaCO₂ → ${v} mmHg`,
+          agHigh: (ag, ddText) => `<strong class="text-rose">Elevated Anion Gap (${ag} mEq/L):</strong> Accumulation of unmeasured anions (lactate, ketoacids, uremia, toxins). ${ddText}`,
+          agLow: (ag) => `<strong class="text-sky">Low Anion Gap (${ag} mEq/L):</strong> Suggests severe hypoalbuminemia or paraproteinemia.`,
+          agNorm: (ag) => `<strong class="text-emerald">Normal Anion Gap (${ag} mEq/L):</strong> Electroneutrality preserved; if metabolic acidosis is present, it is <em>hyperchloremic</em>.`,
+          ddHighGap: (dd) => `Delta-Delta ratio = <strong>${dd}</strong> (>2.0: suggests concurrent metabolic alkalosis or pre-existing chronic respiratory acidosis).`,
+          ddNormGap: (dd) => `Delta-Delta ratio = <strong>${dd}</strong> (1.0–2.0: pure high anion gap metabolic acidosis).`,
+          ddLowGap: (dd) => `Delta-Delta ratio = <strong>${dd}</strong> (<1.0: suggests coexisting hyperchloremic acidosis).`,
+          presets: [
+            { id: 'normal', name: 'Normal Homeostasis', tag: 'Baseline', pco2: 40.0, hco3: 24.0, na: 140, cl: 104, desc: 'Ratio ~20:1, PaCO₂ 40 mmHg, HCO₃⁻ 24 mEq/L' },
+            { id: 'dka_uncomp', name: 'Diabetic Ketoacidosis (Acute)', tag: 'High AG', pco2: 40.0, hco3: 12.0, na: 140, cl: 104, desc: 'Acute HCO₃⁻ depletion prior to pulmonary compensation (AG = 24)' },
+            { id: 'dka_comp', name: 'Compensated Metabolic Acidosis', tag: 'Kussmaul', pco2: 26.0, hco3: 12.0, na: 140, cl: 104, desc: 'Compensatory hyperventilation (Winter: PaCO₂ = 1.5×12 + 8 = 26 mmHg)' },
+            { id: 'copd_acute', name: 'Acute COPD Exacerbation', tag: 'Hypercapnia', pco2: 65.0, hco3: 26.5, na: 140, cl: 102, desc: 'Acute CO₂ retention (+1 mEq/L HCO₃⁻ per +10 mmHg PaCO₂)' },
+            { id: 'copd_chronic', name: 'Chronic Compensated COPD', tag: 'Renal Retention', pco2: 65.0, hco3: 33.0, na: 140, cl: 95, desc: 'Chronic renal compensation (+3.5 mEq/L HCO₃⁻ per +10 mmHg PaCO₂)' },
+            { id: 'hypervent', name: 'Acute Hyperventilation / Panic', tag: 'Resp. Alkalosis', pco2: 22.0, hco3: 20.5, na: 140, cl: 107, desc: 'Alveolar CO₂ washout (−2 mEq/L HCO₃⁻ per −10 mmHg PaCO₂)' },
+            { id: 'vomiting', name: 'Severe Vomiting (Metabolic Alkalosis)', tag: 'HCl Loss', pco2: 48.5, hco3: 36.0, na: 140, cl: 90, desc: 'Base excess + compensatory hypoventilation (ΔPaCO₂ ≈ 0.7 × ΔHCO₃⁻)' },
+            { id: 'mixed', name: 'Severe Mixed Acid-Base Disorder', tag: 'Cardiopulm. Arrest', pco2: 62.0, hco3: 13.0, na: 140, cl: 103, desc: 'Simultaneous respiratory + lactic acidosis (pH < 7.00)' }
+          ],
+          diag: {
+            normalStatus: 'NORMAL HOMEOSTASIS',
+            normalTitle: 'Normal Physiological Acid-Base Equilibrium',
+            normalBadge: 'No Disorder',
+            normalSummary: (hco3, pco2, ratio, ph) => `The ratio of plasma bicarbonate (${hco3} mEq/L) to dissolved CO₂ (0.0306 × ${pco2} = ${(ALPHA_CO2 * pco2).toFixed(2)} mmol/L) is ${ratio}:1, maintaining arterial pH at ${ph}.`,
+            normalComp: 'No pulmonary or renal compensation is required. Both regulatory organs operate at their baseline set points.',
+            normalDid: 'Although the pKₐ of the HCO₃⁻/CO₂ pair is 6.10, it is the most potent extracellular buffer because it operates as an <strong>open system</strong>: lungs regulate PaCO₂ within minutes and kidneys adjust [HCO₃⁻] over days.',
+            acidStatus: (ph) => ph < 7.10 ? 'CRITICAL SEVERE ACIDEMIA' : 'ACIDEMIA (pH < 7.35)',
+            alkStatus: (ph) => ph > 7.65 ? 'CRITICAL SEVERE ALKALEMIA' : 'ALKALEMIA (pH > 7.45)',
+            compStatus: 'COMPENSATED / MIXED NORMAL pH',
+            mixedAcidTitle: 'Mixed Disorder: Respiratory Acidosis + Metabolic Acidosis',
+            mixedAcidBadge: 'Mixed Disorder',
+            mixedAcidSum: (pco2, hco3, ph) => `Hypercapnia (PaCO₂ = ${pco2} mmHg) and hypobicarbonatemia ([HCO₃⁻] = ${hco3} mEq/L) coexist, driving arterial pH into severe acidemia (${ph}).`,
+            mixedAcidComp: 'Absence of compensation: both primary components shift in opposite directions relative to normal balance, compounding acidemia.',
+            mixedAcidDid: 'Simultaneous decrease in numerator [HCO₃⁻] and increase in denominator PaCO₂ collapses the logarithmic ratio toward lethal pH levels.',
+            respAcidTitle: (chr) => chr ? 'Chronic Respiratory Acidosis (Renal Compensation)' : 'Acute Respiratory Acidosis (Uncompensated)',
+            respAcidBadge: (chr) => chr ? 'Active Renal Compensation' : 'Acute Phase',
+            respAcidSum: (pco2, ph) => `Alveolar hypoventilation retains CO₂ (PaCO₂ = ${pco2} mmHg), elevating dissolved CO₂ to ${(ALPHA_CO2 * pco2).toFixed(2)} mmol/L and lowering pH to ${ph}.`,
+            respAcidComp: (dp, ac, ch, cur) => `For ΔPaCO₂ = +${dp} mmHg:<br>• Expected acute [HCO₃⁻] (+0.1×Δ): <strong>${ac} mEq/L</strong><br>• Expected chronic [HCO₃⁻] (+0.35×Δ): <strong>${ch} mEq/L</strong> (Current: ${cur}).`,
+            respAcidDid: 'In the acute phase, the bicarbonate buffer cannot buffer CO₂ itself; the slight rise in [HCO₃⁻] comes exclusively from <strong>intracellular non-bicarbonate buffers</strong> (hemoglobin).',
+            metAcidTitle: (comp, pco2, wMax) => comp ? 'Metabolic Acidosis with Appropriate Respiratory Compensation' : (pco2 > wMax ? 'Metabolic Acidosis + Superimposed Respiratory Acidosis' : 'Metabolic Acidosis + Respiratory Alkalosis'),
+            metAcidBadge: (comp) => comp ? 'Winter Appropriate' : 'Inadequate Compensation',
+            metAcidSum: (hco3, ratio, ph) => `Loss or titration of bicarbonate ([HCO₃⁻] = ${hco3} mEq/L) lowers the base/acid ratio to ${ratio}:1, causing acidemia (pH ${ph}).`,
+            metAcidComp: (hco3, wMin, wMax, pco2) => `<strong>Winter's Formula:</strong> Expected PaCO₂ = 1.5(${hco3}) + 8 ± 2 = <strong>${wMin} – ${wMax} mmHg</strong> (Current: ${pco2} mmHg).`,
+            metAcidDid: 'Carotid body chemoreceptors sense elevated [H⁺] and stimulate alveolar ventilation (Kussmaul breathing) to blow off CO₂ and restore the [HCO₃⁻]/PaCO₂ ratio.',
+            mixedAlkTitle: 'Mixed Disorder: Respiratory Alkalosis + Metabolic Alkalosis',
+            mixedAlkBadge: 'Mixed Disorder',
+            mixedAlkSum: (pco2, hco3, ph) => `Hypocapnia (PaCO₂ = ${pco2} mmHg) and base excess ([HCO₃⁻] = ${hco3} mEq/L) coexist, elevating arterial pH to ${ph}.`,
+            mixedAlkComp: 'Double alkalosis: both components synergistically increase the base-to-acid ratio.',
+            mixedAlkDid: 'Severe alkalemia (>7.60) shifts the oxyhemoglobin dissociation curve to the left and lowers ionized plasma Ca²⁺, triggering tetany and arrhythmias.',
+            respAlkTitle: (chr) => chr ? 'Chronic Respiratory Alkalosis (Compensated)' : 'Acute Respiratory Alkalosis (Uncompensated)',
+            respAlkBadge: (chr) => chr ? 'Renal Compensation' : 'Acute Phase',
+            respAlkSum: (pco2, ratio, ph) => `Alveolar hyperventilation washes out CO₂ (PaCO₂ = ${pco2} mmHg), raising the base/acid ratio to ${ratio}:1 (pH ${ph}).`,
+            respAlkComp: (dp, ac, ch, cur) => `For ΔPaCO₂ = ${dp} mmHg:<br>• Expected acute [HCO₃⁻] (−0.2×Δ): <strong>${ac} mEq/L</strong><br>• Expected chronic [HCO₃⁻] (−0.45×Δ): <strong>${ch} mEq/L</strong> (Current: ${cur}).`,
+            respAlkDid: 'In chronic respiratory alkalosis (e.g., high-altitude acclimatization), the renal proximal tubule suppresses HCO₃⁻ reabsorption to normalize systemic pH.',
+            metAlkTitle: (comp) => comp ? 'Metabolic Alkalosis with Respiratory Compensation' : 'Uncompensated / Mixed Metabolic Alkalosis',
+            metAlkBadge: (comp) => comp ? 'Compensatory Hypoventilation' : 'Incomplete Compensation',
+            metAlkSum: (hco3, ph) => `Excess plasma bicarbonate ([HCO₃⁻] = ${hco3} mEq/L) elevates arterial pH to ${ph}.`,
+            metAlkComp: (dh, expP, curP) => `<strong>Expected compensation:</strong> PaCO₂ ≈ 40 + 0.7 × (${dh}) = <strong>${expP} ± 3 mmHg</strong> (Current: ${curP} mmHg).`,
+            metAlkDid: 'Compensatory hypoventilation is physiologically limited by the hypoxic drive: ventilation cannot decrease indefinitely without causing hypoxemia.',
+            compNormTitle: 'Compensated or Balanced Mixed Acid-Base Disorder',
+            compNormBadge: 'Normal pH (7.35–7.45)',
+            compNormSum: (ph, pco2, hco3) => `Although pH (${ph}) remains within the reference range, both PaCO₂ (${pco2} mmHg) and [HCO₃⁻] (${hco3} mEq/L) lie outside baseline limits.`,
+            compNormComp: 'Physiological golden rule: <strong>compensation rarely normalizes pH completely</strong> (except chronic respiratory alkalosis). A pH right at 7.40 with abnormal values suggests a mixed disorder.',
+            compNormDid: 'The buffer system preserves the [HCO₃⁻]/(0.0306·PaCO₂) ratio near 20:1 by shifting both numerator and denominator in the same direction.'
+          }
+        }
+      };
+
+      // =========================================================================
+      // APPLICATION STATE
+      // =========================================================================
+      const state = {
+        lang: 'es',
+        pco2: 40.0,
+        hco3: 24.0,
+        na: 140,
+        cl: 104,
+        ghostPoint: null, // Stores primary disturbance point before compensation
+        trail: [{ pco2: 40.0, hco3: 24.0, ph: NORMAL_PH }],
+        isDragging: false,
+        animFrame: null
+      };
+
+      // =========================================================================
+      // DOM REFERENCES
+      // =========================================================================
+      const $ = (id) => document.getElementById(id);
+      const dom = {
+        motto: $('motto-banner'),
+        sliderPco2: $('slider-pco2'),
+        inputPco2: $('input-pco2'),
+        sliderHco3: $('slider-hco3'),
+        inputHco3: $('input-hco3'),
+        inputNa: $('input-na'),
+        inputCl: $('input-cl'),
+        valAg: $('val-ag'),
+        agInterp: $('ag-interpretation'),
+        eqHco3: $('eq-hco3'),
+        eqPco2: $('eq-pco2'),
+        eqHco3_2: $('eq-hco3-2'),
+        eqH2co3: $('eq-h2co3'),
+        eqRatio: $('eq-ratio'),
+        eqLog: $('eq-log'),
+        eqPh: $('eq-ph'),
+        eqPhBadge: $('eq-ph-badge'),
+        ratioLabel: $('ratio-label'),
+        barBase: $('bar-base'),
+        barAcid: $('bar-acid'),
+        valBaseMmol: $('val-base-mmol'),
+        valAcidMmol: $('val-acid-mmol'),
+        valHExact: $('val-h-exact'),
+        valHKb: $('val-h-kb'),
+        heroPhBox: $('hero-ph-box'),
+        statusBadge: $('status-badge'),
+        phPointer: $('ph-pointer'),
+        phPointerLabel: $('ph-pointer-label'),
+        diagCard: $('diagnostic-card'),
+        diagTitle: $('diag-title'),
+        diagCompBadge: $('diag-comp-badge'),
+        diagSummary: $('diag-summary'),
+        diagMathComp: $('diag-math-comp'),
+        diagDidactic: $('diag-didactic'),
+        presetsGrid: $('presets-grid'),
+        canvas: $('davenport-canvas'),
+        toast: $('toast'),
+        exportModal: $('export-modal')
+      };
+
+      // =========================================================================
+      // CORE BIOCHEMICAL EQUATIONS
+      // =========================================================================
+      function calcPH(pco2, hco3) {
+        return PKA + Math.log10(hco3 / (ALPHA_CO2 * pco2));
+      }
+
+      function calcPCO2(ph, hco3) {
+        return hco3 / (ALPHA_CO2 * Math.pow(10, ph - PKA));
+      }
+
+      function calcHCO3(ph, pco2) {
+        return ALPHA_CO2 * pco2 * Math.pow(10, ph - PKA);
+      }
+
+      function clamp(val, min, max) {
+        return Math.min(Math.max(val, min), max);
+      }
+
+      function showToast(msg) {
+        dom.toast.textContent = msg;
+        dom.toast.classList.add('show');
+        clearTimeout(dom.toast._timer);
+        dom.toast._timer = setTimeout(() => dom.toast.classList.remove('show'), 2600);
+      }
+
+      // =========================================================================
+      // LANGUAGE SWITCHING & UI TRANSLATION
+      // =========================================================================
+      function setLanguage(lang) {
+        if (!I18N[lang]) return;
+        state.lang = lang;
+        document.documentElement.lang = lang;
+        const t = I18N[lang];
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+
+        dom.motto.innerHTML = t.motto;
+        $('ui-subtitle').textContent = t.subtitle;
+        $('ui-btn-reset').textContent = t.btnReset;
+        $('ui-btn-export').textContent = t.btnExport;
+        $('ui-sec-controls').textContent = t.secControls;
+        $('ui-open-sys').textContent = t.openSys;
+        $('ui-pco2-role').textContent = t.pco2Role;
+        $('ui-pco2-range').textContent = t.pco2Range;
+        $('ui-tick-hyper').textContent = t.tickHyper;
+        $('ui-tick-hypo').textContent = t.tickHypo;
+        $('ui-hco3-role').textContent = t.hco3Role;
+        $('ui-hco3-range').textContent = t.hco3Range;
+        $('ui-tick-depl').textContent = t.tickDepl;
+        $('ui-tick-exc').textContent = t.tickExc;
+        $('ui-btn-comp').textContent = t.btnComp;
+        $('ui-comp-hint').textContent = t.compHint;
+        $('ui-sec-math').textContent = t.secMath;
+        $('ui-ratio-title').textContent = t.ratioTitle;
+        $('ui-h-exact-lbl').textContent = t.hExactLbl;
+        $('ui-sec-ag').textContent = t.secAg;
+        $('ui-sec-phscale').textContent = t.secPhScale;
+        $('ui-phscale-sub').textContent = t.phScaleSub;
+        $('ui-state-lbl').textContent = t.stateLbl;
+        $('ui-tick-death-low').textContent = t.tickDeathLow;
+        $('ui-tick-death-high').textContent = t.tickDeathHigh;
+        $('ui-sec-dav').textContent = t.secDav;
+        $('ui-dav-sub').textContent = t.davSub;
+        $('ui-btn-clear').textContent = t.btnClear;
+        $('ui-leg-iso').textContent = t.legIso;
+        $('ui-leg-buf').textContent = t.legBuf;
+        $('ui-leg-pt').textContent = t.legPt;
+        $('ui-sec-presets').textContent = t.secPresets;
+        $('ui-presets-sub').textContent = t.presetsSub;
+        $('ui-diag-kicker').textContent = t.diagKicker;
+        $('ui-diag-comp-hdr').textContent = t.diagCompHdr;
+        $('ui-diag-did-hdr').textContent = t.diagDidHdr;
+        $('ui-mod-title').textContent = t.modTitle;
+        $('ui-mod-desc').textContent = t.modDesc;
+        $('ui-dl-html-sub').textContent = t.dlHtmlSub;
+        $('ui-dl-readme-sub').textContent = t.dlReadmeSub;
+        $('ui-wsl-title').textContent = t.wslTitle;
+
+        renderPresets();
+        updateState(state.pco2, state.hco3, false);
+      }
+
+      // =========================================================================
+      // PRESETS RENDERING
+      // =========================================================================
+      function renderPresets() {
+        const t = I18N[state.lang];
+        dom.presetsGrid.innerHTML = '';
+        t.presets.forEach(p => {
+          const card = document.createElement('button');
+          card.className = 'preset-card';
+          card.innerHTML = `
+            <div class="preset-top">
+              <span class="preset-name">${p.name}</span>
+              <span class="preset-tag mono">${p.tag}</span>
+            </div>
+            <div class="preset-desc">${p.desc}</div>
+          `;
+          card.addEventListener('click', () => {
+            state.ghostPoint = null;
+            state.na = p.na;
+            state.cl = p.cl;
+            dom.inputNa.value = p.na;
+            dom.inputCl.value = p.cl;
+            animateTransition(p.pco2, p.hco3);
+            showToast(t.toastPreset + p.name);
+          });
+          dom.presetsGrid.appendChild(card);
+        });
+      }
+
+      // =========================================================================
+      // SMOOTH TRAJECTORY ANIMATION & COMPENSATION ENGINE
+      // =========================================================================
+      function animateTransition(targetPco2, targetHco3, duration = 450) {
+        if (state.animFrame) cancelAnimationFrame(state.animFrame);
+        const startPco2 = state.pco2;
+        const startHco3 = state.hco3;
+        const startTime = performance.now();
+
+        function step(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const ease = 1 - Math.pow(1 - progress, 3);
+          const curP = startPco2 + (targetPco2 - startPco2) * ease;
+          const curH = startHco3 + (targetHco3 - startHco3) * ease;
+          updateState(curP, curH, progress === 1);
+          if (progress < 1) {
+            state.animFrame = requestAnimationFrame(step);
+          } else {
+            state.animFrame = null;
+          }
+        }
+        state.animFrame = requestAnimationFrame(step);
+      }
+
+      function simulateCompensation() {
+        const t = I18N[state.lang];
+        const pco2 = state.pco2;
+        const hco3 = state.hco3;
+        const ph = calcPH(pco2, hco3);
+        const dPco2 = pco2 - NORMAL_PCO2;
+        const dHco3 = hco3 - NORMAL_HCO3;
+
+        if (Math.abs(dPco2) < 2 && Math.abs(dHco3) < 1.5) {
+          showToast(t.toastNormal);
+          return;
+        }
+
+        let targetPco2 = pco2;
+        let targetHco3 = hco3;
+        let msg = '';
+
+        const respDev = Math.abs(dPco2) / 40;
+        const metDev = Math.abs(dHco3) / 24;
+
+        if (ph < 7.37) {
+          if (dPco2 > 3 && respDev >= metDev) {
+            targetHco3 = clamp(NORMAL_HCO3 + 0.35 * dPco2, 4, 50);
+            msg = t.compRenalMsg(targetHco3.toFixed(1));
+          } else if (dHco3 < -1.5) {
+            targetPco2 = clamp(1.5 * hco3 + 8, 10, 110);
+            msg = t.compWinterMsg(targetPco2.toFixed(1));
+          }
+        } else if (ph > 7.43) {
+          if (dPco2 < -3 && respDev >= metDev) {
+            targetHco3 = clamp(NORMAL_HCO3 + 0.45 * dPco2, 4, 50);
+            msg = t.compRenalMsg(targetHco3.toFixed(1));
+          } else if (dHco3 > 1.5) {
+            targetPco2 = clamp(NORMAL_PCO2 + 0.7 * dHco3, 10, 110);
+            msg = t.compMetAlkMsg(targetPco2.toFixed(1));
+          }
+        } else {
+          showToast(t.toastAlreadyComp);
+          return;
+        }
+
+        // Save primary uncompensated point as ghost marker
+        state.ghostPoint = { pco2, hco3, ph };
+        animateTransition(Number(targetPco2.toFixed(1)), Number(targetHco3.toFixed(1)), 580);
+        showToast(msg);
+      }
+
+      // =========================================================================
+      // PATHOPHYSIOLOGY REASONING ENGINE
+      // =========================================================================
+      function evaluatePhysiology(pco2, hco3, ph) {
+        const d = I18N[state.lang].diag;
+        const dPco2 = pco2 - NORMAL_PCO2;
+        const dHco3 = hco3 - NORMAL_HCO3;
+        const ratio = (hco3 / (ALPHA_CO2 * pco2)).toFixed(1);
+
+        const isAcid = ph < 7.35;
+        const isAlk = ph > 7.45;
+        const highCO2 = pco2 > 45;
+        const lowCO2 = pco2 < 35;
+        const lowHCO3 = hco3 < 22;
+        const highHCO3 = hco3 > 26;
+
+        let theme = 'emerald';
+        let status = d.normalStatus;
+        let title = d.normalTitle;
+        let badge = d.normalBadge;
+        let summary = d.normalSummary(hco3.toFixed(1), pco2.toFixed(1), ratio, ph.toFixed(2));
+        let compText = d.normalComp;
+        let didText = d.normalDid;
+
+        if (!isAcid && !isAlk && !highCO2 && !lowCO2 && !lowHCO3 && !highHCO3) {
+          // Baseline normal
+        } else if (isAcid) {
+          theme = 'rose';
+          status = d.acidStatus(ph);
+          if (highCO2 && lowHCO3) {
+            title = d.mixedAcidTitle;
+            badge = d.mixedAcidBadge;
+            summary = d.mixedAcidSum(pco2.toFixed(1), hco3.toFixed(1), ph.toFixed(2));
+            compText = d.mixedAcidComp;
+            didText = d.mixedAcidDid;
+          } else if (highCO2) {
+            const expAc = 24 + 0.1 * dPco2;
+            const expCh = 24 + 0.35 * dPco2;
+            const isChr = hco3 >= (expAc + expCh) / 2;
+            title = d.respAcidTitle(isChr);
+            badge = d.respAcidBadge(isChr);
+            summary = d.respAcidSum(pco2.toFixed(1), ph.toFixed(2));
+            compText = d.respAcidComp(dPco2.toFixed(1), expAc.toFixed(1), expCh.toFixed(1), hco3.toFixed(1));
+            didText = d.respAcidDid;
+          } else {
+            const wMin = 1.5 * hco3 + 8 - 2;
+            const wMax = 1.5 * hco3 + 8 + 2;
+            const isComp = pco2 >= wMin && pco2 <= wMax;
+            title = d.metAcidTitle(isComp, pco2, wMax);
+            badge = d.metAcidBadge(isComp);
+            summary = d.metAcidSum(hco3.toFixed(1), ratio, ph.toFixed(2));
+            compText = d.metAcidComp(hco3.toFixed(1), wMin.toFixed(1), wMax.toFixed(1), pco2.toFixed(1));
+            didText = d.metAcidDid;
+          }
+        } else if (isAlk) {
+          theme = 'sky';
+          status = d.alkStatus(ph);
+          if (lowCO2 && highHCO3) {
+            title = d.mixedAlkTitle;
+            badge = d.mixedAlkBadge;
+            summary = d.mixedAlkSum(pco2.toFixed(1), hco3.toFixed(1), ph.toFixed(2));
+            compText = d.mixedAlkComp;
+            didText = d.mixedAlkDid;
+          } else if (lowCO2) {
+            const expAc = 24 + 0.2 * dPco2;
+            const expCh = 24 + 0.45 * dPco2;
+            const isChr = hco3 <= (expAc + expCh) / 2;
+            title = d.respAlkTitle(isChr);
+            badge = d.respAlkBadge(isChr);
+            summary = d.respAlkSum(pco2.toFixed(1), ratio, ph.toFixed(2));
+            compText = d.respAlkComp(dPco2.toFixed(1), expAc.toFixed(1), expCh.toFixed(1), hco3.toFixed(1));
+            didText = d.respAlkDid;
+          } else {
+            const expP = 40 + 0.7 * dHco3;
+            const isComp = Math.abs(pco2 - expP) <= 3.5;
+            title = d.metAlkTitle(isComp);
+            badge = d.metAlkBadge(isComp);
+            summary = d.metAlkSum(hco3.toFixed(1), ph.toFixed(2));
+            compText = d.metAlkComp(dHco3.toFixed(1), expP.toFixed(1), pco2.toFixed(1));
+            didText = d.metAlkDid;
+          }
+        } else {
+          theme = 'amber';
+          status = d.compStatus;
+          title = d.compNormTitle;
+          badge = d.compNormBadge;
+          summary = d.compNormSum(ph.toFixed(2), pco2.toFixed(1), hco3.toFixed(1));
+          compText = d.compNormComp;
+          didText = d.compNormDid;
+        }
+
+        // Apply visual theme classes
+        dom.statusBadge.textContent = status;
+        dom.statusBadge.className = `text-${theme}`;
+        dom.heroPhBox.textContent = ph.toFixed(2);
+        dom.heroPhBox.className = `hero-ph-box mono theme-${theme}`;
+        dom.eqPhBadge.className = `ph-pill theme-${theme}`;
+
+        const borderColors = { emerald: '#10b981', rose: '#f43f5e', sky: '#38bdf8', amber: '#f59e0b' };
+        dom.diagCard.style.borderLeftColor = borderColors[theme];
+        dom.diagTitle.textContent = title;
+        dom.diagCompBadge.textContent = badge;
+        dom.diagCompBadge.className = `diag-badge theme-${theme}`;
+        dom.diagSummary.textContent = summary;
+        dom.diagMathComp.innerHTML = compText;
+        dom.diagDidactic.innerHTML = didText;
+      }
+
+      // =========================================================================
+      // CENTRAL STATE UPDATE
+      // =========================================================================
+      function updateState(newPco2, newHco3, recordTrail = true) {
+        const t = I18N[state.lang];
+        state.pco2 = clamp(newPco2, 10, 110);
+        state.hco3 = clamp(newHco3, 4, 50);
+
+        dom.sliderPco2.value = state.pco2;
+        dom.inputPco2.value = state.pco2.toFixed(1);
+        dom.sliderHco3.value = state.hco3;
+        dom.inputHco3.value = state.hco3.toFixed(1);
+
+        const dissolvedCO2 = ALPHA_CO2 * state.pco2;
+        const ratio = state.hco3 / dissolvedCO2;
+        const logRatio = Math.log10(ratio);
+        const ph = PKA + logRatio;
+
+        dom.eqHco3.textContent = state.hco3.toFixed(1);
+        dom.eqPco2.textContent = state.pco2.toFixed(1);
+        dom.eqHco3_2.textContent = state.hco3.toFixed(1);
+        dom.eqH2co3.textContent = dissolvedCO2.toFixed(2);
+        dom.eqRatio.textContent = ratio.toFixed(2);
+        dom.eqLog.textContent = (logRatio >= 0 ? '+' : '') + logRatio.toFixed(3);
+        dom.eqPh.textContent = ph.toFixed(2);
+
+        dom.ratioLabel.textContent = `${ratio.toFixed(1)} : 1`;
+        const total = state.hco3 + dissolvedCO2;
+        dom.barBase.style.width = `${((state.hco3 / total) * 100).toFixed(1)}%`;
+        dom.barAcid.style.width = `${((dissolvedCO2 / total) * 100).toFixed(1)}%`;
+        dom.valBaseMmol.textContent = state.hco3.toFixed(2);
+        dom.valAcidMmol.textContent = dissolvedCO2.toFixed(2);
+
+        dom.valHExact.textContent = Math.pow(10, 9 - ph).toFixed(1);
+        dom.valHKb.textContent = ((24 * state.pco2) / state.hco3).toFixed(1);
+
+        const phPct = clamp(((ph - 6.80) / (7.80 - 6.80)) * 100, 0, 100);
+        dom.phPointer.style.left = `${phPct}%`;
+        dom.phPointerLabel.textContent = ph.toFixed(2);
+
+        // Anion Gap & Delta-Delta Ratio
+        const na = parseFloat(dom.inputNa.value) || 140;
+        const cl = parseFloat(dom.inputCl.value) || 104;
+        state.na = na;
+        state.cl = cl;
+        const ag = na - (cl + state.hco3);
+        dom.valAg.textContent = ag.toFixed(1);
+
+        if (ag > 14) {
+          dom.valAg.className = 'text-rose';
+          const deltaAG = ag - 12;
+          const deltaHCO3 = Math.max(24 - state.hco3, 0.5);
+          const dd = (deltaAG / deltaHCO3).toFixed(2);
+          let ddNote = '';
+          if (state.hco3 < 22) {
+            if (dd > 2.0) ddNote = t.ddHighGap(dd);
+            else if (dd >= 1.0) ddNote = t.ddNormGap(dd);
+            else ddNote = t.ddLowGap(dd);
+          }
+          dom.agInterp.innerHTML = t.agHigh(ag.toFixed(1), ddNote);
+        } else if (ag < 6) {
+          dom.valAg.className = 'text-sky';
+          dom.agInterp.innerHTML = t.agLow(ag.toFixed(1));
+        } else {
+          dom.valAg.className = 'text-emerald';
+          dom.agInterp.innerHTML = t.agNorm(ag.toFixed(1));
+        }
+
+        if (recordTrail) {
+          const last = state.trail[state.trail.length - 1];
+          if (!last || Math.hypot(last.pco2 - state.pco2, last.hco3 - state.hco3) > 0.35) {
+            state.trail.push({ pco2: state.pco2, hco3: state.hco3, ph });
+            if (state.trail.length > 65) state.trail.shift();
+          }
+        }
+
+        evaluatePhysiology(state.pco2, state.hco3, ph);
+        drawDavenportDiagram();
+      }
+
+      // =========================================================================
+      // INTERACTIVE DAVENPORT DIAGRAM (HTML5 HIGH-DPI CANVAS)
+      // =========================================================================
+      function drawDavenportDiagram() {
+        const t = I18N[state.lang];
+        const canvas = dom.canvas;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+
+        if (canvas.width !== Math.round(rect.width * dpr) || canvas.height !== Math.round(rect.height * dpr)) {
+          canvas.width = Math.round(rect.width * dpr);
+          canvas.height = Math.round(rect.height * dpr);
+        }
+
+        const ctx = canvas.getContext('2d');
+        ctx.save();
+        ctx.scale(dpr, dpr);
+
+        const W = rect.width;
+        const H = rect.height;
+        const pad = { top: 24, right: 28, bottom: 42, left: 52 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const phMin = 6.90;
+        const phMax = 7.75;
+        const hco3Min = 4;
+        const hco3Max = 48;
+
+        const toX = (ph) => pad.left + ((ph - phMin) / (phMax - phMin)) * plotW;
+        const toY = (hco3) => pad.top + plotH - ((hco3 - hco3Min) / (hco3Max - hco3Min)) * plotH;
+
+        ctx.fillStyle = '#070b14';
+        ctx.fillRect(0, 0, W, H);
+
+        // Clinical background bands
+        ctx.fillStyle = 'rgba(244, 63, 94, 0.045)';
+        ctx.fillRect(pad.left, pad.top, toX(7.35) - pad.left, plotH);
+
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.045)';
+        ctx.fillRect(toX(7.45), pad.top, (pad.left + plotW) - toX(7.45), plotH);
+
+        // Normal pH vertical strip (7.35 - 7.45)
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.08)';
+        ctx.fillRect(toX(7.35), pad.top, toX(7.45) - toX(7.35), plotH);
+
+        // Normal Homeostasis Target Box (pH 7.35-7.45, HCO3 22-26)
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.2)';
+        ctx.strokeStyle = 'rgba(16, 185, 129, 0.55)';
+        ctx.lineWidth = 1;
+        const nx = toX(7.35);
+        const ny = toY(26);
+        const nw = toX(7.45) - nx;
+        const nh = toY(22) - ny;
+        ctx.fillRect(nx, ny, nw, nh);
+        ctx.strokeRect(nx, ny, nw, nh);
+
+        // Gridlines & Axis Ticks
+        ctx.strokeStyle = 'rgba(51, 65, 85, 0.45)';
+        ctx.lineWidth = 1;
+        ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.fillStyle = '#94a3b8';
+
+        for (let p = 6.9; p <= 7.751; p += 0.1) {
+          const x = toX(p);
+          ctx.beginPath();
+          ctx.moveTo(x, pad.top);
+          ctx.lineTo(x, pad.top + plotH);
+          ctx.stroke();
+          ctx.textAlign = 'center';
+          ctx.fillText(p.toFixed(1), x, pad.top + plotH + 17);
+        }
+
+        for (let b = 8; b <= 48; b += 8) {
+          const y = toY(b);
+          ctx.beginPath();
+          ctx.moveTo(pad.left, y);
+          ctx.lineTo(pad.left + plotW, y);
+          ctx.stroke();
+          ctx.textAlign = 'right';
+          ctx.fillText(b.toString(), pad.left - 8, y + 4);
+        }
+
+        // Axis Titles
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '600 11px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(t.axPh, pad.left + plotW / 2, H - 6);
+
+        ctx.save();
+        ctx.translate(15, pad.top + plotH / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillText(t.axHco3, 0, 0);
+        ctx.restore();
+
+        // Clip inside plot area
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(pad.left, pad.top, plotW, plotH);
+        ctx.clip();
+
+        // Family of PaCO2 Isobars
+        const isobars = [15, 20, 30, 40, 50, 60, 80, 100];
+        isobars.forEach(pVal => {
+          const isNormal = pVal === 40;
+          ctx.beginPath();
+          ctx.strokeStyle = isNormal ? 'rgba(56, 189, 248, 0.85)' : 'rgba(56, 189, 248, 0.32)';
+          ctx.lineWidth = isNormal ? 2 : 1.15;
+
+          let placed = false;
+          for (let phStep = phMin; phStep <= phMax; phStep += 0.008) {
+            const bVal = calcHCO3(phStep, pVal);
+            const x = toX(phStep);
+            const y = toY(bVal);
+            if (phStep === phMin) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+
+            if (!placed && bVal >= 43.5 && phStep < 7.68) {
+              ctx.fillStyle = isNormal ? '#38bdf8' : 'rgba(125, 211, 252, 0.8)';
+              ctx.font = isNormal ? 'bold 10px ui-monospace, monospace' : '10px ui-monospace, monospace';
+              ctx.textAlign = 'center';
+              ctx.fillText(`${pVal}`, x, pad.top + 13);
+              placed = true;
+            }
+          }
+          ctx.stroke();
+
+          const bRight = calcHCO3(7.72, pVal);
+          if (bRight < 43.5 && bRight > 6) {
+            ctx.fillStyle = 'rgba(125, 211, 252, 0.8)';
+            ctx.font = '10px ui-monospace, monospace';
+            ctx.textAlign = 'right';
+            ctx.fillText(`${pVal} mmHg`, pad.left + plotW - 6, toY(bRight) - 5);
+          }
+        });
+
+        // Normal Non-Bicarbonate Buffer Line
+        ctx.beginPath();
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.8)';
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([6, 4]);
+        const bStart = NORMAL_HCO3 + BUFFER_SLOPE * (phMin - NORMAL_PH);
+        const bEnd = NORMAL_HCO3 + BUFFER_SLOPE * (phMax - NORMAL_PH);
+        ctx.moveTo(toX(phMin), toY(bStart));
+        ctx.lineTo(toX(phMax), toY(bEnd));
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = 'rgba(251, 191, 36, 0.9)';
+        ctx.font = '10px system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        const lblPh = 7.04;
+        ctx.fillText(t.bufLabel, toX(lblPh), toY(NORMAL_HCO3 + BUFFER_SLOPE * (lblPh - NORMAL_PH)) - 8);
+
+        // Quadrant Clinical Annotations
+        ctx.font = '700 10px system-ui, sans-serif';
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.45)';
+        ctx.textAlign = 'left';
+        ctx.fillText(t.qRespAcid, pad.left + 12, pad.top + 30);
+        ctx.fillText(t.qMetAcid, pad.left + 12, pad.top + plotH - 12);
+        ctx.textAlign = 'right';
+        ctx.fillText(t.qMetAlk, pad.left + plotW - 12, pad.top + 30);
+        ctx.fillText(t.qRespAlk, pad.left + plotW - 12, pad.top + plotH - 12);
+
+        // Vector Trail
+        if (state.trail.length > 1) {
+          ctx.beginPath();
+          state.trail.forEach((pt, i) => {
+            const x = toX(pt.ph);
+            const y = toY(pt.hco3);
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          });
+          ctx.strokeStyle = 'rgba(168, 85, 247, 0.65)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+
+        // Ghost Marker (Primary uncompensated state before compensation)
+        const curPH = calcPH(state.pco2, state.hco3);
+        const cx = toX(curPH);
+        const cy = toY(state.hco3);
+
+        if (state.ghostPoint) {
+          const gx = toX(state.ghostPoint.ph);
+          const gy = toY(state.ghostPoint.hco3);
+
+          ctx.beginPath();
+          ctx.setLineDash([4, 3]);
+          ctx.strokeStyle = '#a855f7';
+          ctx.lineWidth = 2;
+          ctx.moveTo(gx, gy);
+          ctx.lineTo(cx, cy);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.beginPath();
+          ctx.arc(gx, gy, 5, 0, Math.PI * 2);
+          ctx.fillStyle = '#a855f7';
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+
+        // Projection crosshairs
+        ctx.strokeStyle = 'rgba(226, 232, 240, 0.25)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx, pad.top + plotH);
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(pad.left, cy);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Active Point Marker
+        ctx.beginPath();
+        ctx.arc(cx, cy, 13, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.24)';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, 6.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#10b981';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        // Floating readout pill next to point
+        const tag = `pH ${curPH.toFixed(2)} | HCO₃⁻ ${state.hco3.toFixed(1)}`;
+        ctx.font = 'bold 11px ui-monospace, monospace';
+        const tw = ctx.measureText(tag).width + 12;
+        const th = 20;
+        let bx = cx + 12;
+        let by = cy - 24;
+        if (bx + tw > pad.left + plotW) bx = cx - tw - 12;
+        if (by < pad.top + 4) by = cy + 12;
+
+        ctx.fillStyle = 'rgba(11, 18, 32, 0.94)';
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(bx, by, tw, th, 5);
+        else ctx.rect(bx, by, tw, th);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.textAlign = 'left';
+        ctx.fillText(tag, bx + 6, by + 14);
+
+        ctx.restore();
+        ctx.restore();
+      }
+
+      // =========================================================================
+      // DIRECT CANVAS POINTER DRAGGING (MOUSE & TOUCH)
+      // =========================================================================
+      function handleCanvasDrag(clientX, clientY) {
+        const rect = dom.canvas.getBoundingClientRect();
+        const pad = { top: 24, right: 28, bottom: 42, left: 52 };
+        const plotW = rect.width - pad.left - pad.right;
+        const plotH = rect.height - pad.top - pad.bottom;
+
+        const rx = clamp(clientX - rect.left - pad.left, 0, plotW);
+        const ry = clamp(clientY - rect.top - pad.top, 0, plotH);
+
+        const targetPH = 6.90 + (rx / plotW) * (7.75 - 6.90);
+        const targetHCO3 = clamp(48 - (ry / plotH) * (48 - 4), 4, 50);
+        const derivedPCO2 = clamp(calcPCO2(targetPH, targetHCO3), 10, 110);
+
+        state.ghostPoint = null;
+        updateState(Number(derivedPCO2.toFixed(1)), Number(targetHCO3.toFixed(1)), true);
+      }
+
+      dom.canvas.addEventListener('mousedown', (e) => {
+        state.isDragging = true;
+        handleCanvasDrag(e.clientX, e.clientY);
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (state.isDragging) handleCanvasDrag(e.clientX, e.clientY);
+      });
+      window.addEventListener('mouseup', () => { state.isDragging = false; });
+
+      dom.canvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          state.isDragging = true;
+          handleCanvasDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+      dom.canvas.addEventListener('touchmove', (e) => {
+        if (state.isDragging && e.touches.length === 1) {
+          e.preventDefault();
+          handleCanvasDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+      dom.canvas.addEventListener('touchend', () => { state.isDragging = false; });
+
+      // =========================================================================
+      // EVENT LISTENERS & REPOSITORY EXPORTER
+      // =========================================================================
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+      });
+
+      dom.sliderPco2.addEventListener('input', (e) => {
+        state.ghostPoint = null;
+        updateState(parseFloat(e.target.value), state.hco3, true);
+      });
+      dom.inputPco2.addEventListener('change', (e) => {
+        state.ghostPoint = null;
+        updateState(parseFloat(e.target.value) || 40, state.hco3, true);
+      });
+
+      dom.sliderHco3.addEventListener('input', (e) => {
+        state.ghostPoint = null;
+        updateState(state.pco2, parseFloat(e.target.value), true);
+      });
+      dom.inputHco3.addEventListener('change', (e) => {
+        state.ghostPoint = null;
+        updateState(state.pco2, parseFloat(e.target.value) || 24, true);
+      });
+
+      dom.inputNa.addEventListener('input', () => updateState(state.pco2, state.hco3, false));
+      dom.inputCl.addEventListener('input', () => updateState(state.pco2, state.hco3, false));
+
+      $('btn-compensate').addEventListener('click', simulateCompensation);
+      $('btn-reset').addEventListener('click', () => {
+        state.ghostPoint = null;
+        dom.inputNa.value = 140;
+        dom.inputCl.value = 104;
+        animateTransition(40.0, 24.0, 350);
+        showToast(I18N[state.lang].toastReset);
+      });
+
+      $('btn-clear-trail').addEventListener('click', () => {
+        state.ghostPoint = null;
+        state.trail = [{ pco2: state.pco2, hco3: state.hco3, ph: calcPH(state.pco2, state.hco3) }];
+        drawDavenportDiagram();
+        showToast(I18N[state.lang].toastClear);
+      });
+
+      // Modal controls
+      $('btn-open-export').addEventListener('click', () => dom.exportModal.classList.add('open'));
+      $('btn-close-modal').addEventListener('click', () => dom.exportModal.classList.remove('open'));
+      dom.exportModal.addEventListener('click', (e) => {
+        if (e.target === dom.exportModal) dom.exportModal.classList.remove('open');
+      });
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      $('btn-dl-html').addEventListener('click', () => {
+        const rawHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        downloadFile('index.html', rawHtml, 'text/html;charset=utf-8');
+        showToast('index.html downloaded');
+      });
+
+      $('btn-dl-readme').addEventListener('click', () => {
+        const readme = `# Acid-Base-Buffer-Lab 🩸🧪
+
+> **«Tecnósfera al servicio de la Biósfera.» — «La Paz Es El Camino.»**
+> **«Technosphère au service de la Biosphère.» — «La Paix Est Le Chemin.»**
+> **«Technosphere at the service of the Biosphere.» — «Peace Is The Way.»**
+
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Demo-10b981?style=for-the-badge&logo=github)](https://sil.github.io/Acid-Base-Buffer-Lab/)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Vanilla%20HTML5%2FJS)-38bdf8?style=for-the-badge)](#)
+[![Languages](https://img.shields.io/badge/i18n-ES%20%7C%20FR%20%7C%20EN-a855f7?style=for-the-badge)](#)
+
+Simulador fisiológico y matemático interactivo de nivel universitario del **sistema amortiguador del bicarbonato en sangre arterial** y la **interpretación de gasometrías arteriales (ABG)**, basado en la **ecuación de Henderson-Hasselbalch** y el **Diagrama de Davenport**.
+
+- 🌐 **Live GitHub Pages Demo:** [https://sil.github.io/Acid-Base-Buffer-Lab/](https://sil.github.io/Acid-Base-Buffer-Lab/)
+
+---
+
+## 🔬 Ecuaciones Fisiológicas Implementadas / Physiological Equations
+
+1. **Ecuación de Henderson-Hasselbalch ($37\\,^\\circ\\text{C}$):**
+   $$\\text{pH} = 6.10 + \\log_{10}\\left(\\frac{[\\text{HCO}_3^-]}{0.0306 \\cdot P_a\\text{CO}_2}\\right)$$
+
+2. **Ecuación de Kassirer-Bleich:**
+   $$[\\text{H}^+]\\,(\\text{nmol/L}) = 24 \\cdot \\frac{P_a\\text{CO}_2}{[\\text{HCO}_3^-]}$$
+
+3. **Fórmula de Winter (Compensación respiratoria en acidosis metabólica):**
+   $$P_a\\text{CO}_2\\text{ esperada} = 1.5 \\cdot [\\text{HCO}_3^-] + 8 \\pm 2$$
+
+4. **Brecha Aniónica (Anion Gap) y Cociente $\\Delta/\\Delta$:**
+   $$\\text{AG} = [\\text{Na}^+] - ([\\text{Cl}^-] + [\\text{HCO}_3^-]), \\qquad \\frac{\\Delta\\text{AG}}{\\Delta[\\text{HCO}_3^-]} = \\frac{\\text{AG} - 12}{24 - [\\text{HCO}_3^-]}$$
+
+---
+
+## 🚀 Despliegue en GitHub Pages / Deployment
+
+\`\`\`bash
+git clone https://github.com/sil/Acid-Base-Buffer-Lab.git
+cd Acid-Base-Buffer-Lab
+# Abrir index.html directamente en cualquier navegador (Zero-Build)
+\`\`\`
+`;
+        downloadFile('README.md', readme, 'text/markdown;charset=utf-8');
+        showToast('README.md downloaded');
+      });
+
+      $('btn-copy-wsl').addEventListener('click', () => {
+        const text = $('wsl-commands-text').textContent;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(I18N[state.lang].toastCopied);
+      });
+
+      window.addEventListener('resize', drawDavenportDiagram);
+
+      // Initialize application in Spanish by default
+      setLanguage('es');
+    })();
+  </script>
+</body>
+</html>
