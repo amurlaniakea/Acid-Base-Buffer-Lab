@@ -4,14 +4,14 @@
 > **«Technosphère au service de la Biosphère.» — «La Paix Est Le Chemin.»**  
 > **«Technosphere at the service of the Biosphere.» — «Peace Is The Way.»**
 
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Demo-10b981?style=for-the-badge&logo=github)](https://sil.github.io/Acid-Base-Buffer-Lab/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Demo-10b981?style=for-the-badge&logo=github)](https://amurlaniakea.github.io/Acid-Base-Buffer-Lab/)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Vanilla%20HTML5%2FJS)-38bdf8?style=for-the-badge)](#)
 [![Languages](https://img.shields.io/badge/i18n-ES%20%7C%20FR%20%7C%20EN-a855f7?style=for-the-badge)](#)
 
 ---
 
 ### 🌐 Demostración en Vivo / Démo en Direct / Live Demo
-👉 **[https://sil.github.io/Acid-Base-Buffer-Lab/](https://sil.github.io/Acid-Base-Buffer-Lab/)**
+👉 **[https://amurlaniakea.github.io/Acid-Base-Buffer-Lab/](https://amurlaniakea.github.io/Acid-Base-Buffer-Lab/)**
 
 ---
 
